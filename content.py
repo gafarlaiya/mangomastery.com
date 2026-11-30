@@ -378,7 +378,7 @@ HOME = {
        ("What is in the plan?", "Per-tree and total quantities of Immunity products for your trees' age and number, and how to apply them."),
        ("Why do you ask for my number?", "So our team can call to explain your plan. We do not share it with anyone.")],
   co_t="Gujarat Bio Organics Pvt. Ltd., Bhavnagar", co_s="Making organic fertilisers and biostimulants for farmers since 2006. Mango Farming is our free service for mango growers.",
-  guides_t="", nav=[("/en/#year", "Calendar"), ("/mango-kit/", "Mango Kit"), ("/en/#videos", "Farmer stories"), ("/ask/", "Ask an expert")],
+  guides_t="", nav=[("/en/guides/", "Guides"), ("/en/#year", "Calendar"), ("/mango-kit/", "Mango Kit"), ("/en/#videos", "Farmer stories"), ("/ask/", "Ask an expert")],
   sticky="Free check", gu_only=" (Gujarati)"),
 }
 AGES = ['0-1', '1-2', '2-4', '4-7', '7-12', '12-20', '20-30', '30-40', '40-50', '50-60', '60+']
