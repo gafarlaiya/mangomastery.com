@@ -316,14 +316,14 @@ def guide(g):
     body = re.sub(r"<h2>", rep, body)
     words = len(re.sub("<[^>]+>", " ", body).split())
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"], "inLanguage": "gu", "image": SITE + "/media/" + g["img"],
-           "datePublished": UPDATED, "dateModified": UPDATED, "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + p},
+           "datePublished": UPDATED, "dateModified": g.get("updated", UPDATED), "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + p},
           crumbs([("Mango Farming", "/"), ("માર્ગદર્શિકા", "/guides/"), (g["h1"], p)]), faq_ld(g["faq"]), ORG]
     rel = "".join(f'<li><a href="/guides/{x["slug"]}/"><img src="/media/{sm(x["img"])}" alt="" width="160" height="100" loading="lazy"><span>{esc(x["h1"])}</span></a></li>' for x in others)
-    src = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(t)}</a></li>' for t, u in SOURCES)
+    src = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(t)}</a></li>' for t, u in list(g.get("extra_src", [])) + SOURCES)
     html_ = head("gu", g["title"], g["desc"], p, ld, img="/media/" + g["img"]) + header("gu", "/guides/") + f"""<main>
 <section class="ghero"><div class="wrap ghero-in"><div>
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Mango Farming</a> › <a href="/guides/">માર્ગદર્શિકા</a></nav>
-<h1>{esc(g['h1'])}</h1><p class="meta">Gujarat Bio Organics ટીમ · {max(2, words // 180)} મિનિટ વાંચન · અપડેટ: 19 નવેમ્બર 2026</p></div>
+<h1>{esc(g['h1'])}</h1><p class="meta">Gujarat Bio Organics ટીમ · {max(2, words // 180)} મિનિટ વાંચન · અપડેટ: {g.get('updated_gu', '19 નવેમ્બર 2026')}</p></div>
 <figure><img src="/media/{g['img']}" srcset="/media/{sm(g['img'])} 480w, /media/{g['img']} 900w" sizes="(max-width:820px) 92vw, 40vw" alt="{esc(g['alt'])}" width="640" height="400" fetchpriority="high"></figure></div></section>
 <div class="wrap art">
 <article class="prose">
