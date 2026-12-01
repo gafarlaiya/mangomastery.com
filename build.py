@@ -10,7 +10,7 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "dist")
 SITE = "https://mangofarming.in"
 BUILD_MONTH = datetime.date.today().month - 1  # 0-based
 esc = html.escape
-GTM = "GTM-5R35GWSQ"
+GTM = "GTM-NS2GCN3X"
 VID = "https://www.gujaratbio.com/assets/media/mango"
 FONTS = {
  "gu": "family=Baloo+Bhai+2:wght@700;800&family=Noto+Sans+Gujarati:wght@400;600",
