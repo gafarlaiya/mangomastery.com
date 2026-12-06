@@ -48,7 +48,7 @@ def head(lang, title, desc, path, extra_ld=(), alt=None, img="/media/og.jpg", ro
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
 var c=null;try{{c=localStorage.getItem('mm_consent')}}catch(e){{}}
-var g=c==='yes'?'granted':'denied';
+var eu=false;try{{eu=Intl.DateTimeFormat().resolvedOptions().timeZone.indexOf('Europe/')===0}}catch(e){{}}var g=(c==='yes'||(!c&&!eu))?'granted':'denied';
 gtag('consent','default',{{ad_storage:g,analytics_storage:g,ad_user_data:g,ad_personalization:g}});
 </script>
 <script>(function(){{var done=0,ev=['scroll','pointerdown','touchstart','keydown','mousemove'];function go(){{if(done)return;done=1;(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)}})(window,document,'script','dataLayer','{GTM}')}}function t(){{ev.forEach(function(e){{addEventListener(e,go,{{passive:true,once:true}})}});setTimeout(go,10000)}}if(document.readyState==='complete')t();else addEventListener('load',t)}})();</script>
@@ -81,7 +81,7 @@ def footer(lang):
 </div><p class="wrap small disclaim">{t[3]}</p></footer>
 <div class="sticky" id="sticky"><a class="btn" href="{chk}" data-track="sticky_check">{h['sticky']}</a><a class="btn wa" href="{wa()}" data-track="whatsapp_direct" aria-label="WhatsApp">{WA_ICON}</a></div>
 <div class="consent" id="consent" hidden><span>{ {'gu':'વેબસાઇટ સુધારવા અને જાહેરાત માપવા અમે cookies વાપરીએ છીએ.','hi':'वेबसाइट सुधारने और विज्ञापन मापने के लिए हम cookies का उपयोग करते हैं।','en':'We use cookies to improve the site and measure ads.'}[lang] }</span><div><button data-consent="no">{ {'gu':'જરૂરી જ','hi':'केवल जरूरी','en':'Necessary only'}[lang] }</button><button class="y" data-consent="yes">{ {'gu':'બરાબર','hi':'ठीक है','en':'OK'}[lang] }</button></div></div>
-<script src="/site.js?v={VER}" defer></script>
+<script>window.GBO_CFG={{pixel:"549146979947402",consentKey:"mm_consent"}};</script><script src="/gbo-track.js?v={VER}" defer></script><script src="/site.js?v={VER}" defer></script>
 </body></html>"""
 
 STAGE_IMG = {"flush": "orchard-wide.webp", "rest": "old-orchard.webp", "flower": "flowering.webp", "fruit": "raw-mango.webp", "harvest": "harvest.webp"}
@@ -533,7 +533,7 @@ def build():
                 c = im.convert("RGB").crop((0, 200, 640, 600))
                 c.save(os.path.join(OUT, "media", "orchard-16x10.webp"), "WEBP", quality=55, method=6)
                 c.resize((400, 250), Image.LANCZOS).save(os.path.join(OUT, "media", "orchard-16x10-s.webp"), "WEBP", quality=55, method=6)
-    for f in ("site.css", "site.js", "app.js", "calc.js", "mangofert.js", "styles.css", "favicon.svg", "_headers", "f4184a5af7914b528107b4c45ed90c83.txt"):
+    for f in ("site.css", "site.js", "gbo-track.js", "app.js", "calc.js", "mangofert.js", "styles.css", "favicon.svg", "_headers", "f4184a5af7914b528107b4c45ed90c83.txt"):
         shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
     # self-hosted fonts: files in /fonts/, @font-face rules placed at the top of both stylesheets
     # self-hosted fonts, applied after the page has loaded (text shows at once in the phone's own font, then switches)
