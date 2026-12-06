@@ -327,7 +327,7 @@ var N={
   urgent:['આંબો સુકાતો હોય, થડમાં કાણાં હોય કે 2 વર્ષથી પાક ન હોય, તો ફોટા જોયા વગર સાચી સલાહ ન આપી શકાય. આજે જ ફોટા મોકલો.','पेड़ सूख रहा हो, तने में छेद हों या 2 साल से फसल न हो, तो फ़ोटो देखे बिना सही सलाह नहीं दी जा सकती. आज ही फ़ोटो भेजें.','If a tree is drying, has holes in the trunk or has not borne for 2 years, nobody can advise without seeing it. Send photos today.']
 };
 var O2={
-  see:{flowering:['🌼','ફૂલ (મોર) ઓછાં આવે છે','बौर कम आता है','Few flowers'],drop:['🥭','ફૂલ આવે, ફળ ખરી જાય','फल गिर जाते हैं','Fruit drops'],small:['📏','ફળ નાનાં રહે છે','फल छोटे रहते हैं','Small fruit'],
+  see:{flowering:['🌼','આંબામાં મોર ન આવે / ઓછા આવે / મોડા આવે / એકાંતરે વર્ષે જ આવે','आम में बौर न आए / कम आए / देर से आए / एक साल छोड़कर आए','No / poor / late / alternate-year flowering'],drop:['🥭','ફૂલ આવે, ફળ ખરી જાય','फल गिर जाते हैं','Fruit drops'],small:['📏','ફળ નાનાં રહે છે','फल छोटे रहते हैं','Small fruit'],
        alternate:['🔁','એક વર્ષ પાક, બીજે વર્ષ ઓછો','एक साल फसल, अगले साल कम','Good one year, poor the next'],pest:['🐛','મોર પર ચીકાશ કે સફેદ ભૂકી','बौर पर चिपचिपाहट या सफ़ेद पाउडर','Sticky or white powder on flowers'],
        dying:['🍂','આંબો કે ડાળી સુકાય છે','पेड़ या डाली सूख रही है','Tree or branch drying'],yellow:['🟡','પાન પીળાં / આંબો નબળો','पत्ते पीले / पेड़ कमज़ोर','Yellow leaves / weak tree'],
        noProduction2:['⏳','2 વર્ષથી પાક નથી','2 साल से फसल नहीं','No crop for 2 years'],none:['✅','હાલ કોઈ મોટી તકલીફ નથી','अभी कोई बड़ी समस्या नहीं','No major problem now']},
