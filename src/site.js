@@ -53,7 +53,7 @@ if(af)af.addEventListener('submit',function(e){e.preventDefault();var f=new Form
   var btn=af.querySelector('button[type=submit]');btn.disabled=true;
   fetch('https://filbmvtclfcrrvxckema.supabase.co/functions/v1/mango-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:'expert',session_id:sid,flow_version:'site',lang:document.documentElement.lang,
     name:name,mobile:mob,village:vil,district:String(f.get('district')||''),question:String(f.get('question')||''),topic:f.getAll('topic').join(','),source_page:location.pathname,website:String(f.get('website')||'')})})
-  .then(function(r){if(!r.ok)throw 0;af.hidden=true;$('askok').hidden=false;track('expert_requested',{where:'ask_page'})})
+  .then(function(r){if(!r.ok)throw 0;af.hidden=true;$('askok').hidden=false;window.__gboLead={name:name,mobile:mob,city:vil};track('expert_requested',{where:'ask_page'})})
   .catch(function(){btn.disabled=false;er.textContent='મોકલી ન શકાયું. WhatsApp 99787 91167 પર લખો.';er.hidden=false});
 });
 

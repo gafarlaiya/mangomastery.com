@@ -82,7 +82,7 @@ def footer(lang):
 </div><p class="wrap small disclaim">{t[3]}</p></footer>
 <div class="sticky" id="sticky"><a class="btn" href="{chk}" data-track="sticky_check">{h['sticky']}</a><a class="btn wa" href="{wa()}" data-track="whatsapp_direct" aria-label="WhatsApp">{WA_ICON}</a></div>
 <div class="consent" id="consent" hidden><span>{ {'gu':'વેબસાઇટ સુધારવા અને જાહેરાત માપવા અમે cookies વાપરીએ છીએ.','hi':'वेबसाइट सुधारने और विज्ञापन मापने के लिए हम cookies का उपयोग करते हैं।','en':'We use cookies to improve the site and measure ads.'}[lang] }</span><div><button data-consent="no">{ {'gu':'જરૂરી જ','hi':'केवल जरूरी','en':'Necessary only'}[lang] }</button><button class="y" data-consent="yes">{ {'gu':'બરાબર','hi':'ठीक है','en':'OK'}[lang] }</button></div></div>
-<script>window.GBO_CFG={{pixel:"549146979947402",consentKey:"mm_consent"}};</script><script src="/gbo-track.js?v={VER}" defer></script><script src="/site.js?v={VER}" defer></script>
+<script>window.GBO_CFG={{pixel:"1658848235548809",capi:"https://filbmvtclfcrrvxckema.supabase.co/functions/v1/meta-event",consentKey:"mm_consent"}};</script><script src="/gbo-track.js?v={VER}" defer></script><script src="/site.js?v={VER}" defer></script>
 </body></html>"""
 
 STAGE_IMG = {"flush": "orchard-wide.webp", "rest": "old-orchard.webp", "flower": "flowering.webp", "fruit": "raw-mango.webp", "harvest": "harvest.webp"}
