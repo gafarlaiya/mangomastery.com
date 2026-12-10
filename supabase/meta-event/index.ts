@@ -1,9 +1,10 @@
 // mangofarming.in first-party server-side Meta events (Conversions API).
 // Browser beacon -> this function -> Meta, same event_id as the browser pixel so Meta deduplicates.
-// Pixel/dataset 1658848235548809. Token: Supabase secret META_TOKEN_MANGO (never logged or returned).
+// Pixel/dataset 1658848235548809. Token: Supabase secret META_TOKEN_MANGO (else META_TOKEN_GBO) (never logged or returned).
 // Only PageView, Contact and Lead are accepted. Always answers 204 (fire and forget), except test mode.
 const PIXEL = Deno.env.get("META_MANGO_PIXEL_ID") ?? "1658848235548809";
-const TOKEN = Deno.env.get("META_TOKEN_MANGO") ?? "";
+// Same fallback as the CRM "conversions" function: the www token if no mango token is set.
+const TOKEN = Deno.env.get("META_TOKEN_MANGO") ?? Deno.env.get("META_TOKEN_GBO") ?? "";
 const SITE = "https://mangofarming.in";
 const ALLOWED = /^https:\/\/(www\.)?mangofarming\.in$|^http:\/\/localhost(:\d+)?$/;
 const NAMES = new Set(["PageView", "Contact", "Lead"]);
@@ -32,7 +33,10 @@ Deno.serve(async (req) => {
   try { const t = await req.text(); if (t.length < 8000) d = JSON.parse(t); } catch { /* ignore */ }
   const name = str(d.event_name, 20), id = str(d.event_id, 80);
   const test = /^TEST\d{3,10}$/.test(str(d.test_event_code, 20)) ? str(d.test_event_code, 20) : "";
-  if (!NAMES.has(name) || id.length < 6 || !TOKEN) return new Response(null, { status: 204, headers: h });
+  if (!NAMES.has(name) || id.length < 6 || !TOKEN) {
+    if (test) return new Response(JSON.stringify({ skipped: !TOKEN ? "no token" : "bad event" }), { status: 200, headers: { ...h, "Content-Type": "application/json" } });
+    return new Response(null, { status: 204, headers: h });
+  }
 
   const ip = (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
   const u: Record<string, unknown> = { country: [await sha("in")] };
@@ -61,9 +65,9 @@ Deno.serve(async (req) => {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   }).then(async (r) => {
     const t = await r.text();
-    if (!r.ok) console.error("capi error", r.status, t.slice(0, 160).replace(TOKEN, "***"));
-    return { status: r.status, reply: t.slice(0, 300) };
-  }).catch((e) => { console.error("capi network", String(e).slice(0, 80)); return { status: 0, reply: "network" }; });
+    if (!r.ok) console.error("capi error", r.status, t.slice(0, 160).replaceAll(TOKEN, "***"));
+    return { status: r.status, reply: t.slice(0, 300).replaceAll(TOKEN, "***") };
+  }).catch((e) => { console.error("capi network", String(e).replaceAll(TOKEN, "***").slice(0, 80)); return { status: 0, reply: "network" }; });
   if (test) { const r = await work; return new Response(JSON.stringify(r), { status: 200, headers: { ...h, "Content-Type": "application/json" } }); }
   // @ts-ignore EdgeRuntime exists on Supabase
   if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(work); else await work;
