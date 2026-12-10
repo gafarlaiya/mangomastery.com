@@ -603,7 +603,7 @@ document.addEventListener('click',function(e){
   if(d.wa){track('whatsapp_clicked',{which:d.wa});post({event:'whatsapp_click'}).catch(function(){});return}
   if(d.track){track(d.track);return}
   if(d.go==='expert'){var q=(document.getElementById('askq')||{}).value||'';el.disabled=true;
-    post({event:'expert',name:S.farmer.name,mobile:S.farmer.mobile,village:S.farmer.village,district:S.farmer.district,question:q,topic:diagnose(S.groups).map(function(x){return x.k}).join(','),source_page:location.pathname}).then(function(ok){if(ok){S.expert=true;track('expert_requested',{where:'result'});render(true);var x=document.getElementById('expert');if(x)x.scrollIntoView({block:'center'})}else{el.disabled=false}}).catch(function(){el.disabled=false});return}
+    post({event:'expert',name:S.farmer.name,mobile:S.farmer.mobile,village:S.farmer.village,district:S.farmer.district,question:q,topic:diagnose(S.groups).map(function(x){return x.k}).join(','),source_page:location.pathname}).then(function(ok){if(ok){S.expert=true;window.__gboLead={name:S.farmer.name,mobile:S.farmer.mobile,city:S.farmer.district};track('expert_requested',{where:'result'});render(true);var x=document.getElementById('expert');if(x)x.scrollIntoView({block:'center'})}else{el.disabled=false}}).catch(function(){el.disabled=false});return}
   if(d.go==='back'){if(S.step>0){S.step--;render()}else if(S.groups.length){S.editing=false;S.view='plan';render()}else{location.href=homeUrl()}return}
   if(d.go==='next'){advance();return}
   if(d.go==='add'){track('add_group_clicked');S.cur=emptyGroup();S.view='wizard';S.step=0;S.editing=true;render();return}
@@ -624,7 +624,7 @@ function advance(){
   S.groups.push(S.cur);S.cur=emptyGroup();S.editing=false;S.view='plan';S.submitted=true;saveFailed=false;
   track('assessment_completed',{groups:S.groups.length,total_plants:C.totals(S.groups).plants});
   render();
-  saveLead().then(function(ok){if(ok)track('lead_saved');else{saveFailed=true;render(true)}}).catch(function(){saveFailed=true;render(true)});
+  saveLead().then(function(ok){if(ok){window.__gboLead={name:S.farmer.name,mobile:S.farmer.mobile,city:S.farmer.district};track('lead_saved')}else{saveFailed=true;render(true)}}).catch(function(){saveFailed=true;render(true)});
 }
 render();
 track('landing_page_view');
