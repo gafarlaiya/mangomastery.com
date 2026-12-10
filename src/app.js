@@ -624,7 +624,7 @@ function advance(){
   S.groups.push(S.cur);S.cur=emptyGroup();S.editing=false;S.view='plan';S.submitted=true;saveFailed=false;
   track('assessment_completed',{groups:S.groups.length,total_plants:C.totals(S.groups).plants});
   render();
-  saveLead().then(function(ok){if(ok){window.__gboLead={name:S.farmer.name,mobile:S.farmer.mobile,city:S.farmer.district};track('lead_saved')};else{saveFailed=true;render(true)}}).catch(function(){saveFailed=true;render(true)});
+  saveLead().then(function(ok){if(ok){window.__gboLead={name:S.farmer.name,mobile:S.farmer.mobile,city:S.farmer.district};track('lead_saved')}else{saveFailed=true;render(true)}}).catch(function(){saveFailed=true;render(true)});
 }
 render();
 track('landing_page_view');
