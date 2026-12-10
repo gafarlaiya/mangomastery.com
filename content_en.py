@@ -44,12 +44,69 @@ E(slug="flowering", gu="flowering", img="flowering.webp", alt="Mango panicles in
 
 <h2>Flower length and fruit set</h2>
 <p>A long healthy panicle looks good, but fruit set also depends on pollination, weather and pests. Bees and flies pollinate at full bloom, so avoid insecticide sprays at that time.</p>
+<p>Some trees in flower while others have already set fruit? See <a href="/en/guides/uneven-flowering/">uneven mango flowering: why it happens and what to do</a>.</p>
 """,
   faq=[("When should I stop irrigation to get mango flowering?", "For bearing trees, taper off from about October and avoid frequent irrigation in the 2-3 months before flowering (NHB). Keep irrigation off until fruit set. On very sandy soil, or if the tree is weak, ask your KVK."),
        ("Why did my mango tree put out leaves instead of flowers?", "Irrigation during the cold season, unseasonal rain, or a flush that came late and did not harden can all push the tree to grow leaves instead of flowering."),
        ("Does every branch flower?", "No. Branches that fruited recently, or whose shoots did not mature, flower less. This is why post-harvest care matters."),
        ("Does this apply to Kesar?", "The shoot-maturity principle is general. The NHB and TNAU figures cited here are not specific to Kesar, so match timing to what your own orchard does and to your KVK's advice.")],
   updated="2026-12-01",
+  extra_src=[NHB("man004", "NHB: Mango harvesting and flushes"), NHB("man006", "NHB: Mango irrigation"), TNAU])
+
+# ------------------------------------------------------------------ uneven flowering
+E(slug="uneven-flowering", gu="uneven-flowering", hi="uneven-flowering", img="flowering.webp", alt="Mango trees in one orchard at different stages of flowering and fruit set",
+  title="Mango Flowering Uneven in the Orchard? Causes and What to Do | Mango Farming",
+  h1="Mango flowering coming early on some trees and late on others? Why it happens and what to do",
+  desc="Some mango trees in flower, some at fruit set, some with small fruit? Why flowering is uneven in one orchard, what it costs you at spray time and harvest, and how to bring the orchard together.",
+  answer="When one orchard has flowers on one tree, fruit set on the next and small fruit on a third, protecting one stage harms another, and harvest turns difficult later. The reason is that shoots on different trees and branches matured at different times, because they got uneven nutrition, water and light. To bring the orchard together: prune and feed all trees alike after harvest, stop irrigation on all bearing trees together before flowering, and support the whole orchard. Thousands of growers report that Immunity Mango Special and Immunity Gold sprays helped their whole orchard flower together; these are their own experiences, not a guarantee.",
+  body="""
+<h2>What uneven flowering looks like</h2>
+<p>Walk through the orchard and you may find panicles still coming on one tree, fruit set going on in the next, and marble-size fruit on a third. Even on a single tree, one side can be in flower while the other side is already setting fruit. This is uneven, or staggered, flowering. It is common where trees were pruned at different times, where some blocks got more water or feed than others, or where a late rain pushed a second flush on part of the orchard.</p>
+<p><b>Question growers ask:</b> What should I do if flowering comes early on some trees and late on others?<br><b>The short reason:</b> the tree gets the nutrients it needs in uneven amounts, so shoots and panicles come at different times.<br><b>The short answer:</b> bring the whole orchard to the same stage together, which starts after harvest.</p>
+
+<h2>Why mango flowers earlier on some trees and later on others</h2>
+<p>A mango flowers on shoots that grew after harvest and then matured. NHB notes that a shoot flowers when its growth stopped at least four months before flowering, and that shoots from late flushes generally do not flower in the same season. So a tree or branch whose shoots matured early flowers early, while one that flushed late, or kept making leaves because it had water and nitrogen, flowers late or not at all. The real cause is almost always uneven shoot maturity.</p>
+<table><thead><tr><th>What you see in the orchard</th><th>What it does to flowering</th></tr></thead><tbody>
+<tr><td>Nutrients reach trees unevenly: too much on some, too little on others</td><td>Shoots on weaker trees mature late and flower after the rest</td></tr>
+<tr><td>Different pruning dates or severity</td><td>New flushes start at different times, so shoots mature at different times</td></tr>
+<tr><td>Uneven irrigation, a wet corner or a leaking line</td><td>Trees that stay wet keep making leaves while their neighbours go to flower</td></tr>
+<tr><td>Dense canopy in one block</td><td>Shaded shoots mature later</td></tr>
+<tr><td>Heavy crop on some trees last year</td><td>Tired trees flush late; see <a href="/en/guides/alternate-bearing/">alternate bearing</a></td></tr>
+<tr><td>Unseasonal rain or a warm spell</td><td>Part of the orchard answers with new leaves instead of flowers</td></tr>
+</tbody></table>
+
+<h2>Why uneven flowering is expensive</h2>
+<p>Protecting one stage can hurt another, because one spray or one watering cannot fit three stages at once:</p>
+<table><thead><tr><th>Stage on the tree</th><th>What it needs</th></tr></thead><tbody>
+<tr><td>Flowering (panicles out)</td><td>Protect from hoppers and powdery mildew; no irrigation until fruit set; no sprays at full bloom so bees and flies can pollinate</td></tr>
+<tr><td>Fruit set (pea size)</td><td>Light, regular irrigation restarts; watch hoppers and fruit drop</td></tr>
+<tr><td>Small fruit (marble size)</td><td>Steady moisture, protection from hoppers, watch fruit drop</td></tr>
+</tbody></table>
+<p>Water a block for the fruit and you push the flowering trees next to it into leaf. Spray insecticide for the hoppers on a flowering tree and you may hit open flowers on another. Harvest then comes in several rounds, with more labour, uneven fruit size and uneven maturity.</p>
+
+<h2>What to do: bring the orchard together</h2>
+<p>The aim is not to force flowers. It is to get every tree to the same stage at the same time. These are the steps that matter, in order:</p>
+<ul>
+<li><b>After harvest (June to July):</b> prune all trees at the same time and in the same way, and clear dead and crowded wood.</li>
+<li>Feed every tree on the same schedule, using compost or manure and the soil test, so no block lags behind.</li>
+<li><b>August to September:</b> protect the new flush, because the flush you get now decides which shoots can flower. Fix wet or dry corners in irrigation.</li>
+<li><b>October to November:</b> stop irrigation on bearing trees at the same time across the orchard (NHB advises avoiding frequent irrigation in the months before flowering). Give no nitrogen. Check that the leaves on the new shoots are dark green and firm.</li>
+<li><b>December onward:</b> look at every block each week. If the orchard is already staggered, treat blocks by stage, with a separate plan for the flowering block, the fruit set block and the small fruit block. Never spray at full bloom.</li>
+</ul>
+<p>More detail: <a href="/en/guides/flowering/">why mango flowers poorly</a>, <a href="/en/guides/fruit-drop/">mango fruit drop</a> and <a href="/en/guides/hopper-powdery-mildew/">hopper and powdery mildew</a>.</p>
+
+<h2>Where Immunity Mango Special and Immunity Gold fit</h2>
+<p>Growers who used Immunity Mango Special and Immunity Gold sprays as part of their care have told us that their whole orchard started flowering together, instead of tree by tree. Thousands of farmers have shared experiences like this. These are the farmers' own experiences, not a promise. Results depend on the variety, the weather, the health of the trees and the care they get, and no product replaces good pruning, water and feeding. Use any product as per its label.</p>
+
+<h2>Quick check for your orchard today</h2>
+<p>What is the condition of the leaves and panicles in your orchard right now? Is the whole orchard at the same stage, or are some trees in flower while others have set fruit? Send a photo on WhatsApp and our team will tell you what to check.</p>
+""",
+  faq=[("Why does my mango orchard flower at different times?", "Because the shoots on different trees and branches matured at different times. Uneven nutrition, water, pruning dates, shade and last year's crop load all change when a shoot matures, and mango flowers on mature shoots."),
+       ("Can I make all my mango trees flower together?", "You can get closer by pruning all trees together after harvest, feeding them alike, fixing uneven irrigation, and stopping water and nitrogen together before flowering. Many growers also report that Immunity Mango Special and Immunity Gold sprays helped their whole orchard flower together, but these are individual experiences, not a guarantee."),
+       ("What if some trees are in flower and others have already set fruit?", "Treat them as separate blocks. Protect the flowering block from hoppers and mildew without spraying at full bloom, and give the fruit-set block light, regular irrigation. Do not water the whole orchard on one schedule."),
+       ("Does uneven flowering reduce the crop?", "It can. Sprays and irrigation timed for one stage can harm another, and harvest becomes harder because fruit matures at different times. How much you lose depends on the orchard and the season."),
+       ("When should I ask an expert about uneven flowering?", "If more than a few trees are behind, if shoots are still pushing leaves in December, or if trees are in flower and fruit set together, send a photo of the trees to our team on WhatsApp and also ask your KVK or state horticulture department.")],
+  updated="2026-12-10",
   extra_src=[NHB("man004", "NHB: Mango harvesting and flushes"), NHB("man006", "NHB: Mango irrigation"), TNAU])
 
 # ------------------------------------------------------------------ fruit drop
@@ -436,5 +493,5 @@ E(slug="mango-disorders", gu=None, img="fruit-on-tree.webp", alt="Young mango fr
   updated="2026-12-01",
   extra_src=[NHB("man003", "NHB: Physiological disorders of mango"), TNAU])
 
-EN_ORDER = ["flowering", "fruit-drop", "hopper-powdery-mildew", "alternate-bearing", "mango-irrigation", "mango-harvest-maturity", "mango-pests-diseases", "mango-disorders", "drying-trees", "cultar"]
-EN_PROBLEM = {"flowering": "flowering", "fruit-drop": "drop", "alternate-bearing": "alternate", "hopper-powdery-mildew": "pest", "mango-pests-diseases": "pest", "drying-trees": "dying"}
+EN_ORDER = ["flowering", "uneven-flowering", "fruit-drop", "hopper-powdery-mildew", "alternate-bearing", "mango-irrigation", "mango-harvest-maturity", "mango-pests-diseases", "mango-disorders", "drying-trees", "cultar"]
+EN_PROBLEM = {"flowering": "flowering", "uneven-flowering": "flowering", "fruit-drop": "drop", "alternate-bearing": "alternate", "hopper-powdery-mildew": "pest", "mango-pests-diseases": "pest", "drying-trees": "dying"}

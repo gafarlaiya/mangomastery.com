@@ -4,6 +4,7 @@ import os, re, json, shutil, html, datetime
 from content import *
 from fert_content import *
 from content_en import *
+from content_hi import *
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "dist")
@@ -304,6 +305,17 @@ def crumbs(items):
 def cta_card(text="તમારા બગીચા માટે છોડ દીઠ પ્લાન જોઈએ છે?", p=""):
     return f'<aside class="cta"><p><b>{text}</b> આંબાની ઉંમર અને તકલીફ જણાવો, 2 મિનિટમાં પ્લાન મેળવો. મફત.</p><div class="cta-b"><a class="btn" href="/check/{"?p=" + p if p else ""}" data-track="guide_check">મફત ચકાસણી</a><a class="btn wa" href="{wa("નમસ્તે, મારા આંબાના બગીચા વિશે પૂછવું છે.")}" data-track="guide_whatsapp">{WA_ICON} ફોટો મોકલો</a></div></aside>'
 
+def guide_alts(slug):
+    """hreflang set for a guide that exists in several languages (matched through the gu/en/hi slugs on the twin entries)"""
+    gu_s = next((e["gu"] for e in EN_GUIDES if e["slug"] == slug and e.get("gu")), None) if slug not in [g["slug"] for g in GUIDES] else slug
+    out = []
+    en = next((e for e in EN_GUIDES if e.get("gu") == gu_s), None) if gu_s else next((e for e in EN_GUIDES if e["slug"] == slug), None)
+    hi = next((h for h in HI_GUIDES if h.get("gu") == gu_s), None) if gu_s else None
+    if gu_s: out.append(("gu", f"/guides/{gu_s}/"))
+    if hi: out.append(("hi", f"/hi/guides/{hi['slug']}/"))
+    if en: out.append(("en", f"/en/guides/{en['slug']}/"))
+    return out or None
+
 def guide(g):
     p = f"/guides/{g['slug']}/"
     others = [x for x in sorted(GUIDES, key=lambda x: GUIDE_ORDER.index(x["slug"])) if x["slug"] != g["slug"]][:4]
@@ -321,7 +333,7 @@ def guide(g):
           crumbs([("Mango Farming", "/"), ("માર્ગદર્શિકા", "/guides/"), (g["h1"], p)]), faq_ld(g["faq"]), ORG]
     rel = "".join(f'<li><a href="/guides/{x["slug"]}/"><img src="/media/{sm(x["img"])}" alt="" width="160" height="100" loading="lazy"><span>{esc(x["h1"])}</span></a></li>' for x in others)
     src = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(t)}</a></li>' for t, u in list(g.get("extra_src", [])) + SOURCES)
-    html_ = head("gu", g["title"], g["desc"], p, ld, alt=([("gu", p), ("en", f"/en/guides/{g['slug']}/")] if any(e.get("gu") == g["slug"] for e in EN_GUIDES) else None), img="/media/" + g["img"]) + header("gu", "/guides/") + f"""<main>
+    html_ = head("gu", g["title"], g["desc"], p, ld, alt=guide_alts(g["slug"]), img="/media/" + g["img"]) + header("gu", "/guides/") + f"""<main>
 <section class="ghero"><div class="wrap ghero-in"><div>
 <nav class="bc" aria-label="Breadcrumb"><a href="/">Mango Farming</a> › <a href="/guides/">માર્ગદર્શિકા</a></nav>
 <h1>{esc(g['h1'])}</h1><p class="meta">Gujarat Bio Organics ટીમ · {max(2, words // 180)} મિનિટ વાંચન · અપડેટ: {g.get('updated_gu', '19 નવેમ્બર 2026')}</p></div>
@@ -370,7 +382,7 @@ def en_guide(g):
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"], "inLanguage": "en", "image": SITE + "/media/" + g["img"],
            "datePublished": g["updated"], "dateModified": g["updated"], "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + p},
           crumbs([("Mango Farming", "/en/"), ("Guides", "/en/guides/"), (g["h1"], p)]), faq_ld(g["faq"]), ORG]
-    alt = [("gu", f"/guides/{g['gu']}/"), ("en", p)] if g.get("gu") else None
+    alt = guide_alts(g["slug"]) if g.get("gu") else None
     rel = "".join(f'<li><a href="/en/guides/{x["slug"]}/"><img src="/media/{sm(x["img"])}" alt="" width="160" height="100" loading="lazy"><span>{esc(x["h1"])}</span></a></li>' for x in others)
     src = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(t)}</a></li>' for t, u in list(g.get("extra_src", [])) + SOURCES)
     html_ = head("en", g["title"], g["desc"], p, ld, alt=alt, img="/media/" + g["img"]) + header("en", "/en/guides/") + f"""<main>
@@ -393,6 +405,44 @@ def en_guide(g):
 <section class="sec tint"><div class="wrap"><h2>More guides</h2><ul class="rel">{rel}</ul></div></section>
 </main>
 """ + footer("en")
+    return p, html_
+
+def cta_hi(text="अपने बाग के लिए पेड़ के हिसाब से प्लान चाहिए?", p=""):
+    return f'<aside class="cta"><p><b>{text}</b> पेड़ की उम्र और समस्या बताइए, 2 मिनट में प्लान पाइए. मुफ़्त.</p><div class="cta-b"><a class="btn" href="/check/?lang=hi{"&amp;p=" + p if p else ""}" data-track="guide_check">मुफ़्त जाँच</a><a class="btn wa" href="{wa("नमस्ते, मेरे आम के बाग के बारे में पूछना है।")}" data-track="guide_whatsapp">{WA_ICON} फोटो भेजें</a></div></aside>'
+
+def hi_guide(g):
+    p = f"/hi/guides/{g['slug']}/"
+    body = g["body"]
+    parts = body.split("<h2>")
+    if len(parts) > 3: body = "<h2>".join(parts[:3]) + cta_hi(p=EN_PROBLEM.get(g["en"], "")) + "<h2>" + "<h2>".join(parts[3:])
+    toc = "".join(f'<li><a href="#s{n}">{t}</a></li>' for n, t in enumerate(re.findall(r"<h2>(.*?)</h2>", body)))
+    n = [0]
+    def rep(m): n[0] += 1; return f'<h2 id="s{n[0]-1}">'
+    body = re.sub(r"<h2>", rep, body)
+    words = len(re.sub("<[^>]+>", " ", body).split())
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"], "inLanguage": "hi", "image": SITE + "/media/" + g["img"],
+           "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "mainEntityOfPage": SITE + p},
+          crumbs([("Mango Farming", "/hi/"), (g["h1"], p)]), faq_ld(g["faq"]), ORG]
+    src = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(t)}</a></li>' for t, u in g.get("extra_src", [])) + "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(t)}</a></li>' for t, u in SOURCES)
+    html_ = head("hi", g["title"], g["desc"], p, ld, alt=guide_alts(g["slug"]) if False else guide_alts(g["gu"]), img="/media/" + g["img"]) + header("hi", "/hi/") + f"""<main>
+<section class="ghero"><div class="wrap ghero-in"><div>
+<nav class="bc" aria-label="Breadcrumb"><a href="/hi/">Mango Farming</a></nav>
+<h1>{esc(g['h1'])}</h1><p class="meta">Gujarat Bio Organics टीम · {max(2, words // 150)} मिनट पढ़ने में · अपडेट: {UPDATED_HI}</p></div>
+<figure><img src="/media/{g['img']}" srcset="/media/{sm(g['img'])} 480w, /media/{g['img']} 900w" sizes="(max-width:820px) 92vw, 40vw" alt="{esc(g['alt'])}" width="640" height="400" fetchpriority="high"></figure></div></section>
+<div class="wrap art">
+<article class="prose">
+<div class="answer"><p class="ans-k">छोटा जवाब</p><p>{esc(g['answer'])}</p></div>
+{body}
+<h2 id="faq">अक्सर पूछे जाने वाले सवाल</h2>{faq_html(g['faq'])}
+{cta_hi("अपने आम के पेड़ों के लिए सटीक सलाह चाहिए?", EN_PROBLEM.get(g["en"], ""))}
+<p class="src-h">और जानकारी के लिए</p><ul class="src">{src}</ul>
+<p class="small">यह गाइड सामान्य जानकारी के लिए है। दवा या खाद की मात्रा हमेशा लेबल और अपने क्षेत्र की कृषि विश्वविद्यालय या KVK की सिफ़ारिश के अनुसार तय करें।</p>
+</article>
+<aside class="side"><nav class="toc" aria-label="इस पेज पर"><p>इस पेज पर</p><ol>{toc}<li><a href="#faq">सवाल</a></li></ol></nav>
+<div class="ask"><p><b>बाग में कोई समस्या है?</b></p><p>आम के पेड़ का फोटो WhatsApp पर भेजें। हमारी टीम बताएगी क्या जाँचना है।</p><a class="btn wa" href="{wa("नमस्ते, मैं अपने आम के पेड़ का फोटो भेज रहा हूँ।")}" data-track="side_whatsapp">{WA_ICON} फोटो भेजें</a></div></aside>
+</div>
+</main>
+""" + footer("hi")
     return p, html_
 
 def en_guides_index():
@@ -542,6 +592,7 @@ def build():
     pages = {"/": home("gu"), "/hi/": home("hi"), "/en/": home("en")}
     for g in GUIDES: k, v = guide(g); pages[k] = v
     for g in EN_GUIDES: k, v = en_guide(g); pages[k] = v
+    for g in HI_GUIDES: k, v = hi_guide(g); pages[k] = v
     k, v = en_guides_index(); pages[k] = v
     for l in ("gu", "hi", "en"): k, v = fert(l); pages[k] = v
     for fn in (guides_index, calendar, stories, about, privacy, check_page, kit, ask, login, account): k, v = fn(); pages[k] = v
@@ -556,6 +607,7 @@ def build():
         "# Mango Farming\n\n> Free mango orchard check and Gujarati month-by-month care guides for Kesar mango farmers, by Gujarat Bio Organics Pvt. Ltd., Bhavnagar (WhatsApp 9978791167).\n\n## Pages\n"
         + "".join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}/): {g['desc']}\n" for g in GUIDES)
         + "".join(f"- [{g['h1']}]({SITE}/en/guides/{g['slug']}/): {g['desc']}\n" for g in EN_GUIDES)
+        + "".join(f"- [{g['h1']}]({SITE}/hi/guides/{g['slug']}/): {g['desc']}\n" for g in HI_GUIDES)
         + f"- [Mango fertilizer schedule by tree age, with calculator]({SITE}/en/mango-fertilizer/): NPK grams per tree by age from NHB, TNAU and KAU, timing, placement, drip fertigation for high-density orchards (also in Gujarati {SITE}/mango-fertilizer/ and Hindi {SITE}/hi/mango-fertilizer/)\n"
         + f"- [Mango calendar]({SITE}/calendar/): what to do each month\n- [Free orchard check]({SITE}/check/): per-tree plan by tree age and problem\n")
     print(len(pages), "pages")
