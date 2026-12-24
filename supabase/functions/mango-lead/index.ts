@@ -108,8 +108,14 @@ Deno.serve(async (req) => {
   for (const a of answers) ansObj[`${a.group_no}.${a.question_key}`] = a.vals.length ? a.vals : a.value;
   const month = Number.isFinite(+p.month) ? Math.max(1, Math.min(12, Math.round(+p.month))) : null;
 
+  // name is optional: when it is left empty, keep a name saved earlier for this session
+  let keepName = name;
+  if (!keepName) {
+    const { data: prev } = await db.from("mango_assessments").select("name").eq("session_id", session_id).maybeSingle();
+    if (prev?.name) keepName = prev.name;
+  }
   const { error } = await db.from("mango_assessments").upsert({
-    session_id, name, mobile, lang,
+    session_id, name: keepName, mobile, lang,
     village: str(p.village, 120), district: str(p.district, 120), farm_name: str(p.farm_name, 120),
     total_plants: Number.isFinite(+p.total_plants) ? Math.min(Math.round(+p.total_plants), 10000000) : null,
     problems: Array.isArray(p.problems) ? p.problems.slice(0, 30).map((x: unknown) => str(x, 40)) : [],
