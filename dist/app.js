@@ -144,7 +144,7 @@ var SPN={
   h:['સાધન પસંદ કરો. એક રાઉન્ડમાં કેટલી ટાંકી લાગે તે લખો. અમે દરેક ટાંકીનું મિશ્રણ અને કુલ જથ્થો કાઢી આપીશું.','साधन चुनें. एक राउंड में कितने टैंक लगते हैं, लिखें. हम हर टैंक का मिश्रण और कुल मात्रा निकाल देंगे.','Pick your equipment and tell us how many tanks one round takes. We will work out the mix for each tank and the total you need.'],
   none:['સ્પ્રે નથી કરતા / હજી નક્કી નથી','स्प्रे नहीं करते / अभी तय नहीं','No spray / not sure yet'],
   tanks:['એક રાઉન્ડમાં કેટલી ટાંકી / પંપ?','एक राउंड में कितने टैंक / पंप?','How many tanks or pumps in one round?'],
-  rounds:['કેટલા રાઉન્ડ? (સામાન્ય રીતે 2)','कितने राउंड? (आमतौर पर 2)','How many rounds? (usually 2)'],
+  rounds:['કેટલા રાઉન્ડ? (સામાન્ય રીતે 3)','कितने राउंड? (आमतौर पर 3)','How many rounds? (usually 3)'],
   total:['કુલ ટાંકી','कुल टैंक','Total tanks'],
   mix:['દરેક ટાંકીમાં','हर टैंक में','In each tank']
 };
@@ -511,6 +511,8 @@ var utm=(function(){var p=new URLSearchParams(location.search),o={};['utm_source
 var saved=store('mm_state2');
 var S=saved&&saved.v===2?saved:{v:2,lang:'gu',view:'wizard',step:0,groups:[],cur:emptyGroup(),editing:true,farmer:{name:'',mobile:'',village:'',district:''},opts:{care:'balanced',npk:'no',spray:'',tank:'',tanks:'',rounds:'3'},session:newSession(),submitted:false,utm:utm,expert:false};
 if(S.cur&&AGEOLD[S.cur.age])S.cur.age=AGEOLD[S.cur.age];(S.groups||[]).forEach(function(g){if(AGEOLD[g.age])g.age=AGEOLD[g.age]});if(S.opts&&(S.opts.tank==='20'||S.opts.tank==='2000'))S.opts.tank='other';
+// v4: 3 rounds is the regular plan; an unfinished check saved by the old flow (default 2) starts at 3
+if(S.opts&&!S.submitted&&!S.v4){if(!S.opts.rounds||S.opts.rounds==='2')S.opts.rounds='3';S.v4=1}
 if(Object.keys(utm).length)S.utm=utm;
 var qp=new URLSearchParams(location.search);
 if(L[qp.get('lang')])S.lang=qp.get('lang');
@@ -744,7 +746,7 @@ document.addEventListener('click',function(e){
   if(d.meth){S.opts.method=d.meth;var y2=window.scrollY;render(true);window.scrollTo(0,y2);track('method_pick',{value:d.meth});resave();return}
   if(d.sp){if(d.sp==='none'){S.opts.spray='no'}else{S.opts.spray='yes';S.opts.tank=d.sp}render(true);refreshNext();track('spray_pick',{value:d.sp});return}
   if(d.age){g.age=d.age;render(true);refreshNext();return}
-  if(d.opt){S.opts[d.opt]=d.val;if(d.opt==='tank'){S.opts.spray='yes';if(!(+S.opts.rounds))S.opts.rounds='1'}var y=window.scrollY;render(true);window.scrollTo(0,y);var ad=document.querySelector('details.adj');if(ad)ad.open=true;track('plan_adjusted',{field:d.opt,value:d.val});resave();return}
+  if(d.opt){S.opts[d.opt]=d.val;if(d.opt==='tank'){S.opts.spray='yes';if(!(+S.opts.rounds))S.opts.rounds='3'}var y=window.scrollY;render(true);window.scrollTo(0,y);var ad=document.querySelector('details.adj');if(ad)ad.open=true;track('plan_adjusted',{field:d.opt,value:d.val});resave();return}
   if(d.pick){g[d.pick]=g[d.pick]===d.val&&d.pick==='variety'?'':d.val;render(true);refreshNext();return}
   if(d.tog){var a=g[d.tog],i=a.indexOf(d.val);
     if(i>=0)a.splice(i,1);else{var solo=['none','notSure','rare'].indexOf(d.val)>=0;
