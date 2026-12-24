@@ -39,8 +39,8 @@ if(st){var y0=0;window.addEventListener('scroll',function(){var s=window.scrollY
 
 /* consent */
 var cb=$('consent'),c=null;try{c=localStorage.getItem('mm_consent')}catch(x){c='no'}
-/* slim banner, shown only after the visitor scrolls past the first screen or after 8 seconds, so it never covers the hero buttons */
-if(cb&&!c){var shown=0,showCb=function(){if(shown)return;shown=1;cb.hidden=false};setTimeout(showCb,8000);window.addEventListener('scroll',function(){if(window.scrollY>window.innerHeight*.7)showCb()},{passive:true})}
+/* slim banner, shown only after the visitor scrolls past the first screen, so it never covers the hero buttons */
+if(cb&&!c){var shown=0,showCb=function(){if(shown)return;shown=1;cb.hidden=false};window.addEventListener('scroll',function(){if(window.scrollY>window.innerHeight*.7)showCb()},{passive:true})}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-consent]');if(!b)return;var v=b.dataset.consent;
   try{localStorage.setItem('mm_consent',v)}catch(x){}var g=v==='yes'?'granted':'denied';
   if(window.gtag)gtag('consent','update',{ad_storage:g,analytics_storage:g,ad_user_data:g,ad_personalization:g});cb.hidden=true});
