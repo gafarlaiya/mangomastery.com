@@ -371,3 +371,6 @@ a{color:var(--leaf2)}
 }
 .agebox{margin-top:12px}
 @media(min-width:821px){.hero-in{padding-bottom:44px}.proofcard{max-width:620px}}
+
+.voices{display:grid;gap:12px;margin-top:12px}.voice{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.voice p{margin:0 0 8px;font-size:16px}.voice footer{font-size:14.5px}.voice small{display:block;color:var(--muted,#55645a);font-size:12.5px}.voice-n{margin:0;font-size:12.5px;color:var(--muted,#55645a)}
+@media(min-width:821px){.voices{grid-template-columns:1fr 1fr}.voice-n{grid-column:1/-1}}

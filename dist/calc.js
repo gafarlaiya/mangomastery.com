@@ -8,8 +8,8 @@
   };
   var CARE = { basic: 0.75, balanced: 1, strong: 1.2, best: 1.35 };
   // ml of Mango Special and of Gold per tank, confirmed by the owner on 24 Dec 2026. 15 L pump: 40 ml when flowering, 50 ml otherwise (app.js tankMl).
-  // 20 L pumps and 2000 L tanks are not offered until the owner confirms their dose.
-  var SPRAY = { '15': { w: 15, ml: 40 }, '200': { w: 200, ml: 250 }, '500': { w: 500, ml: 500 }, '1000': { w: 1000, ml: 1000 } };
+  // 20 L pump: 50 ml at every stage. 2000 L tank: 2 L. Both confirmed by the owner on 24 Dec 2026.
+  var SPRAY = { '15': { w: 15, ml: 40 }, '20': { w: 20, ml: 50 }, '200': { w: 200, ml: 250 }, '500': { w: 500, ml: 500 }, '1000': { w: 1000, ml: 1000 }, '2000': { w: 2000, ml: 2000 } };
   var BAG_KG = 8;
   // Extra dose from the old website's logic (App.tsx v12). These are not in the sheet.
   var ADD_NO_CROP = 0.10, ADD_IRREGULAR = 0.05, ADD_CULTAR = 0.05;

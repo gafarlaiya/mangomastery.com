@@ -170,7 +170,7 @@ var X={
   stageQ:['હાલ આંબા કઈ અવસ્થામાં છે?','अभी पेड़ किस अवस्था में हैं?','What are the trees doing right now?'],
   stage:{notYet:['હજુ મોર આવ્યો નથી','अभी बौर नहीं आया','No flowers yet'],flowering:['મોર આવે છે / મોર ખીલ્યો છે','बौर आ रहा है / खिला है','Flowering now'],fruitset:['નાની કેરી બેઠી છે','छोटे फल लग गए हैं','Small fruit has set'],growing:['કેરી મોટી થાય છે','फल बढ़ रहे हैं','Fruit is growing'],young:['નાનો છોડ, હજુ ફળ નથી','छोटा पेड़, अभी फल नहीं','Young tree, not bearing yet'],notSure:['ખબર નથી','पता नहीं','Not sure']},
   tankQ:['છંટકાવનું સાધન કેટલા લિટરનું છે?','छिड़काव का साधन कितने लीटर का है?','What size is your sprayer?'],
-  tank:{'15':['15 લિટર પંપ','15 लीटर पंप','15 litre pump'],'200':['200 લિટર ડ્રમ','200 लीटर ड्रम','200 litre drum'],'500':['500 લિટર ટાંકી','500 लीटर टैंक','500 litre tank'],'1000':['1000 લિટર ટાંકી','1000 लीटर टैंक','1000 litre tank'],other:['બીજી સાઇઝ / ખબર નથી','दूसरा साइज़ / पता नहीं','Other size / not sure'],none:['છંટકાવ નથી કરી શકતા','छिड़काव नहीं कर सकते','Cannot spray']},
+  tank:{'15':['15 લિટર પંપ','15 लीटर पंप','15 litre pump'],'20':['20 લિટર પંપ','20 लीटर पंप','20 litre pump'],'200':['200 લિટર ડ્રમ','200 लीटर ड्रम','200 litre drum'],'500':['500 લિટર ટાંકી','500 लीटर टैंक','500 litre tank'],'1000':['1000 લિટર ટાંકી','1000 लीटर टैंक','1000 litre tank'],'2000':['2000 લિટર ટાંકી','2000 लीटर टैंक','2000 litre tank'],other:['બીજી સાઇઝ / ખબર નથી','दूसरा साइज़ / पता नहीं','Other size / not sure'],none:['છંટકાવ નથી કરી શકતા','छिड़काव नहीं कर सकते','Cannot spray']},
   pumpsQ:['એક રાઉન્ડમાં કેટલા પંપ / ટાંકી ભરાય?','एक राउंड में कितने पंप / टैंक भरते हैं?','How many pumps or tanks do you fill in one round?'],
   roundsQ:['કેટલા રાઉન્ડ છંટકાવ?','कितने राउंड छिड़काव?','How many spray rounds?'],
   rounds:{'3':['3 રાઉન્ડ (સામાન્ય)','3 राउंड (सामान्य)','3 rounds (regular)'],'4':['4 રાઉન્ડ (ભારે પાક)','4 राउंड (भारी फसल)','4 rounds (extraordinary crop)'],'2':['2 રાઉન્ડ','2 राउंड','2 rounds'],'1':['1 રાઉન્ડ','1 राउंड','1 round']},
@@ -193,7 +193,7 @@ var X={
   per15:['15 લિટર પંપ દીઠ','15 लीटर पंप में','per 15 litre pump'],
   each:['દરેક','हर एक','each'],
   doseNS:['મોર હોય તો 40 ml, નહીં તો 50 ml','बौर हो तो 40 ml, नहीं तो 50 ml','40 ml if flowering, otherwise 50 ml'],
-  bigTanks:['મોટી ટાંકી: 200 લિટરમાં 250 ml, 500 લિટરમાં 500 ml, 1000 લિટરમાં 1000 ml (દરેક).','बड़ा टैंक: 200 लीटर में 250 ml, 500 लीटर में 500 ml, 1000 लीटर में 1000 ml (हर एक)।','Large tanks: 250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres.'],
+  bigTanks:['મોટી ટાંકી: 200 લિટરમાં 250 ml, 500 લિટરમાં 500 ml, 1000 લિટરમાં 1000 ml, 2000 લિટરમાં 2 L (દરેક).','बड़ा टैंक: 200 लीटर में 250 ml, 500 लीटर में 500 ml, 1000 लीटर में 1000 ml, 2000 लीटर में 2 L (हर एक)।','Large tanks: 250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres, 2 litres in 2,000 litres.'],
   gentle:['Immunity Mango Special અને Immunity Gold આંબાનાં પાન, મોર અને કેરી પર હળવાં અને સુરક્ષિત છે.','Immunity Mango Special और Immunity Gold आम के पत्तों, बौर और फलों पर सौम्य और सुरक्षित हैं।','Immunity Mango Special and Immunity Gold are gentle and safe on mango leaves, flowers and fruit.'],
   safety:['મોર ખીલેલો હોય ત્યારે Chlorpyrifos કે Cypermethrin નો છંટકાવ ન કરો.','बौर खिला हो तब Chlorpyrifos या Cypermethrin का छिड़काव न करें।','Do not spray chlorpyrifos or cypermethrin during active flowering.'],
   under1:['1 વર્ષથી નાના છોડ માટે અમે આપમેળે જથ્થો કે ભાવ નથી કાઢતા. અમારા મેંગો નિષ્ણાત તમારા છોડ જોઈને સલાહ આપશે. છોડનો ફોટો WhatsApp પર મોકલો.','1 साल से छोटे पौधों के लिए हम अपने-आप मात्रा या भाव नहीं निकालते। हमारे मैंगो विशेषज्ञ आपके पौधे देखकर सलाह देंगे। पौधे की फ़ोटो WhatsApp पर भेजें।','For trees under 1 year we do not work out a quantity or price automatically. Our mango expert will look at your plants and advise. Send a photo of the plants on WhatsApp.'],
@@ -213,6 +213,10 @@ var X={
        ['1 L + 1 L','₹1,860, ડિલિવરી ફ્રી','₹1,860, डिलीवरी फ़्री','₹1,860, free delivery','b'],
        ['5 L + 5 L','₹8,150, ડિલિવરી ફ્રી','₹8,150, डिलीवरी फ़्री','₹8,150, free delivery','']],
   best:['વધુ ફાયદાકારક: 500 ml ની જોડી કરતાં ફક્ત ₹460 વધુમાં બમણો જથ્થો, અને ડિલિવરી ફ્રી.','ज़्यादा फ़ायदेमंद: 500 ml की जोड़ी से सिर्फ़ ₹460 ज़्यादा में दोगुनी मात्रा, और डिलीवरी फ़्री।','Better value: only ₹460 more than the 500 ml pair for double the quantity, and delivery is free.'],
+  freeHalf:["500 ml ની જોડી 1 L ની જોડી સાથે લો તો તેની ડિલિવરી પણ ફ્રી.", "500 ml की जोड़ी 1 L की जोड़ी के साथ लें तो उसकी डिलीवरी भी फ़्री।", "Buy the 500 ml pair together with a 1 L pair and its delivery is free too."],
+  fco:["FCO માન્ય", "FCO स्वीकृत", "FCO approved"],
+  fcoL:["અમારી મંજૂરીઓ જુઓ", "हमारी मंज़ूरियाँ देखें", "See our approvals"],
+  fcoU:["https://www.gujaratbio.com/gu/quality", "https://www.gujaratbio.com/hi/quality", "https://www.gujaratbio.com/quality"],
   courier:['500 ml ની જોડી પર કુરિયર અલગ.','500 ml की जोड़ी पर कूरियर अलग।','Courier is extra on the 500 ml pair.'],
   pay:['ચુકવણી: UPI / QR થી એડવાન્સ, સ્ક્રીનશૉટ મોકલો, પછી માલ રવાના. COD નથી, કારણ કે સ્કીમનો ભાવ એડવાન્સ UPI ચુકવણી માટે છે. COD નો ચાર્જ કુરિયર કંપનીને જાય છે, તેમાં ન ખેડૂતને ફાયદો, ન કંપનીને.','भुगतान: UPI / QR से एडवांस, स्क्रीनशॉट भेजें, फिर माल रवाना। COD नहीं, क्योंकि स्कीम का भाव एडवांस UPI भुगतान के लिए है। COD का चार्ज कूरियर कंपनी को जाता है, उसमें न किसान का फ़ायदा, न कंपनी का।','Payment: advance by UPI / QR, send the screenshot, then we dispatch. There is no COD, because the scheme price is for advance UPI payment. COD charges go to the courier company and benefit neither the farmer nor us.'],
   roundsNote:['3 રાઉન્ડ સામાન્ય છે. ભારે પાક હોય ત્યારે કેરીની સાઇઝ અને ગુણવત્તા માટે ટીમ 4થો રાઉન્ડ સૂચવી શકે.','3 राउंड सामान्य हैं। भारी फसल हो तो फल के आकार और गुणवत्ता के लिए टीम चौथा राउंड सुझा सकती है।','3 rounds is the regular plan. For an extraordinary crop, the team may suggest a 4th round for better fruit size and quality.'],
@@ -231,20 +235,20 @@ function trs(set,k){var x=set[k];return x?x[IDX[S.lang]]:k}
 function ageLabel(a){return a==='0-1'?tr(X.age01):(a==='20+'?'20+':a.replace('-','–'))+' '+T().yr}
 function treesLabel(g){if(+g.plants>0)return g.plants+' '+tr(X.trees);var b=TREEB.filter(function(x){return x[0]===g.plantsBand})[0];return b?b[1]+' '+tr(X.trees):(g.plantsBand==='ns'?tr(X.notSure):'')}
 function treeCount(gs){var n=0;gs.forEach(function(g){if(+g.plants>0)n+=+g.plants;else if(g.plantsBand){var m=/^(\d+)/.exec(g.plantsBand);if(m)n+=+m[1]}});return n}
-function isLarge(gs){return treeCount(gs)>=251||gs.some(function(g){return g.plantsBand==='251-500'||g.plantsBand==='500+'})||['500','1000'].indexOf(S.opts.tank)>=0}
+function isLarge(gs){return treeCount(gs)>=251||gs.some(function(g){return g.plantsBand==='251-500'||g.plantsBand==='500+'})||['500','1000','2000'].indexOf(S.opts.tank)>=0}
 function young1(gs){return gs.every(function(g){return g.age==='0-1'})}
 /* dose per tank, in ml of each product (owner-confirmed, 24 Dec 2026) */
-function tankMl(tank,stage){if(tank==='15')return stage==='flowering'?40:50;return({'200':250,'500':500,'1000':1000})[tank]||0}
+function tankMl(tank,stage){if(tank==='15')return stage==='flowering'?40:50;return({'20':50,'200':250,'500':500,'1000':1000,'2000':2000})[tank]||0}
 function tankLabel(k){return trs(X.tank,k)}
 function doseLine(stage){var t=S.opts.tank;
   if(t==='15'&&stage==='notSure')return tr(X.doseNS)+' '+tr(X.per15)+' ('+tr(X.each)+')';
   if(X.tank[t]&&tankMl(t,stage))return '<b>'+tankMl(t,stage)+' ml Mango Special + '+tankMl(t,stage)+' ml Gold</b> '+(t==='15'?tr(X.per15):'/ '+tankLabel(t));
-  return '<b>40 ml + 40 ml</b> '+tr(X.per15)+' ('+tr(X.stage.flowering)+'), <b>50 ml + 50 ml</b> ('+tr(X.stage.notYet)+', '+tr(X.stage.fruitset)+', '+tr(X.stage.young)+')';
+  return '<b>40 ml + 40 ml</b> '+tr(X.per15)+' ('+tr(X.stage.flowering)+'), <b>50 ml + 50 ml</b> ('+tr(X.stage.notYet)+', '+tr(X.stage.fruitset)+', '+tr(X.stage.young)+'). <b>50 ml + 50 ml</b> / '+tankLabel('20');
 }
 function sprayPlan(gs){var o=S.opts,st=gs[0].stage||'notSure',ml=tankMl(o.tank,st);var n=Math.max(0,+o.tanks||0),r=Math.max(1,+o.rounds||3);
   if(!ml||!n)return null;var L=ml*n*r/1000;return{ml:ml,tanks:n,rounds:r,litres:Math.round(L*1000)/1000,water:(+o.tank)*n*r}}
-/* cheapest set of pairs that covers the need (pair prices are owner-confirmed). The 500 ml pair (courier extra) is suggested only when 500 ml is all that is needed. */
-function bestPacks(l){var best=null;for(var a=0;a<=Math.ceil(l/5)+1;a++){for(var b=0;b<=5;b++){for(var c=0;c<=(l<=0.5?1:0);c++){var have=a*5+b+c*0.5;if(have+1e-9<l)continue;var cost=a*8150+b*1860+c*1400;if(!best||cost<best.cost||(cost===best.cost&&have<best.have))best={five:a,one:b,half:c,cost:cost,have:have}}}}return best}
+/* cheapest set of pairs that covers the need (pair prices are owner-confirmed). The 500 ml pair is suggested alone (courier extra) only when 500 ml is all that is needed, or beside a 1 L pair, where its delivery is free. */
+function bestPacks(l){var best=null;for(var a=0;a<=Math.ceil(l/5)+1;a++){for(var b=0;b<=5;b++){for(var c=0;c<=(l<=0.5||b>=1?1:0);c++){var have=a*5+b+c*0.5;if(have+1e-9<l)continue;var cost=a*8150+b*1860+c*1400;if(!best||cost<best.cost||(cost===best.cost&&have<best.have))best={five:a,one:b,half:c,cost:cost,have:have}}}}return best}
 function packText(p){var o=[];if(p.five)o.push(p.five+' × (5 L + 5 L)');if(p.one)o.push(p.one+' × (1 L + 1 L)');if(p.half)o.push(p.half+' × (500 ml + 500 ml)');return o.join(' + ')}
 function inr(n){return '₹'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function refCode(){var u=S.utm||{},p=[u.utm_source,u.utm_campaign,u.utm_content].filter(Boolean).join('/');return (p||'direct')+(u.from?' · '+u.from:'')}
@@ -510,7 +514,7 @@ function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(
 var utm=(function(){var p=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','from'].forEach(function(k){if(p.get(k))o[k]=p.get(k)});if(!Object.keys(o).length){try{var s=JSON.parse(localStorage.getItem('mm_utm')||'null');if(s&&typeof s==='object')o=s}catch(e){}}return o})();
 var saved=store('mm_state2');
 var S=saved&&saved.v===2?saved:{v:2,lang:'gu',view:'wizard',step:0,groups:[],cur:emptyGroup(),editing:true,farmer:{name:'',mobile:'',village:'',district:''},opts:{care:'balanced',npk:'no',spray:'',tank:'',tanks:'',rounds:'3'},session:newSession(),submitted:false,utm:utm,expert:false};
-if(S.cur&&AGEOLD[S.cur.age])S.cur.age=AGEOLD[S.cur.age];(S.groups||[]).forEach(function(g){if(AGEOLD[g.age])g.age=AGEOLD[g.age]});if(S.opts&&(S.opts.tank==='20'||S.opts.tank==='2000'))S.opts.tank='other';
+if(S.cur&&AGEOLD[S.cur.age])S.cur.age=AGEOLD[S.cur.age];(S.groups||[]).forEach(function(g){if(AGEOLD[g.age])g.age=AGEOLD[g.age]});
 // v4: 3 rounds is the regular plan; an unfinished check saved by the old flow (default 2) starts at 3
 if(S.opts&&!S.submitted&&!S.v4){if(!S.opts.rounds||S.opts.rounds==='2')S.opts.rounds='3';S.v4=1}
 if(Object.keys(utm).length)S.utm=utm;
@@ -638,17 +642,17 @@ function research(){
 function refsBlock(){
   return '<section class="refs"><h3>'+tr(RES.f)+'</h3><ol>'+REFS.map(function(r,i){return'<li id="ref'+(i+1)+'">'+r+'</li>'}).join('')+'</ol></section>';
 }
-function planCard(gs){var t=T(),sp=sprayPlan(gs),st=gs[0].stage||'notSure',h='<div class="card plan" id="plan"><h2>🧾 '+tr(X.planT)+'</h2><p class="pair"><b>'+tr(X.pairT)+'</b><br><span>'+tr(X.pairS)+'</span></p>';
+function planCard(gs){var t=T(),sp=sprayPlan(gs),st=gs[0].stage||'notSure',h='<div class="card plan" id="plan"><h2>🧾 '+tr(X.planT)+'</h2><p class="pair"><b>'+tr(X.pairT)+'</b><br><span>'+tr(X.pairS)+'</span></p><p class="small">✅ <b>'+tr(X.fco)+'</b> · <a href="'+tr(X.fcoU)+'" target="_blank" rel="noopener">'+tr(X.fcoL)+'</a></p>';
   if(young1(gs))return h+'<p>'+tr(X.under1)+'</p><a class="btn wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText())+'" target="_blank" rel="noopener" data-wa="plan_under1">'+tr(N.photoBtn)+'</a></div>';
   h+='<div class="dl"><p><b>'+tr(X.doseT)+':</b> '+doseLine(st)+'</p>';
   if(sp)h+='<p><b>'+tr(X.qtyT)+':</b> '+tankLabel(S.opts.tank)+' × '+sp.tanks+' × '+sp.rounds+' '+tr(['રાઉન્ડ','राउंड','rounds'])+' = <b>'+fmt(sp.litres)+' L Mango Special + '+fmt(sp.litres)+' L Gold</b></p>';
   else h+='<p class="hint">'+(S.opts.tank==='other'?tr(X.otherTank):tr(SP5.noSpray))+'</p>';
   h+='<p class="small">'+tr(X.roundsNote)+'</p></div>';
-  if(sp){var bp=bestPacks(sp.litres);h+='<div class="sug"><p><b>'+tr(X.sugT)+':</b> '+packText(bp)+'</p><p><b>'+tr(X.estT)+':</b> '+inr(bp.cost)+(bp.half?' + '+tr(['કુરિયર','कूरियर','courier']):'')+'</p></div>'}
-  h+='<h3>'+tr(X.ladT)+'</h3><table class="lad"><tbody>'+X.lad.map(function(r){return'<tr'+(r[4]?' class="best"':'')+'><td>'+r[0]+'</td><td>'+r[1+IDX[S.lang]]+'</td></tr>'}).join('')+'</tbody></table><p class="small">'+tr(X.best)+'</p><p class="small">'+tr(X.pay)+'</p>';
+  if(sp){var bp=bestPacks(sp.litres);h+='<div class="sug"><p><b>'+tr(X.sugT)+':</b> '+packText(bp)+'</p><p><b>'+tr(X.estT)+':</b> '+inr(bp.cost)+(bp.half&&!bp.one?' + '+tr(['કુરિયર','कूरियर','courier']):'')+'</p></div>'}
+  h+='<h3>'+tr(X.ladT)+'</h3><table class="lad"><tbody>'+X.lad.map(function(r){return'<tr'+(r[4]?' class="best"':'')+'><td>'+r[0]+'</td><td>'+r[1+IDX[S.lang]]+'</td></tr>'}).join('')+'</tbody></table><p class="small">'+tr(X.best)+' '+tr(X.freeHalf)+'</p><p class="small">'+tr(X.pay)+'</p>';
   h+='<p class="small">'+tr(X.gentle)+'</p>'+(st==='flowering'||st==='notYet'||st==='notSure'?'<p class="warn">⚠️ '+tr(X.safety)+'</p>':'');
   h+='<a class="btn wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(waText())+'" target="_blank" rel="noopener" data-wa="plan">'+tr(X.waPlan)+'</a><div class="actions"><button class="btn ghost" data-go="share">'+tr(X.share)+'</button><button class="btn ghost" data-go="print">'+tr(X.pdf)+'</button></div>';
-  h+='<details class="adj"><summary>⚙️ '+tr(N.adjT)+'</summary><p class="hint">'+tr(X.tankQ)+'</p><div class="seg wrapseg">'+['15','200','500','1000','other'].map(function(k){return'<button type="button" class="'+(S.opts.spray==='yes'&&S.opts.tank===k?'on':'')+'" data-opt="tank" data-val="'+k+'">'+tankLabel(k)+'</button>'}).join('')+'</div>'+
+  h+='<details class="adj"><summary>⚙️ '+tr(N.adjT)+'</summary><p class="hint">'+tr(X.tankQ)+'</p><div class="seg wrapseg">'+['15','20','200','500','1000','2000','other'].map(function(k){return'<button type="button" class="'+(S.opts.spray==='yes'&&S.opts.tank===k?'on':'')+'" data-opt="tank" data-val="'+k+'">'+tankLabel(k)+'</button>'}).join('')+'</div>'+
      '<label class="f">'+tr(X.pumpsQ)+'<input inputmode="numeric" value="'+esc(S.opts.tanks)+'" data-optnum="tanks"></label><p class="hint">'+tr(X.roundsQ)+'</p><div class="seg wrapseg">'+['3','4','2','1'].map(function(r){return'<button type="button" class="'+(String(S.opts.rounds)===r?'on':'')+'" data-opt="rounds" data-val="'+r+'">'+trs(X.rounds,r)+'</button>'}).join('')+'</div></details>';
   h+='<h3 style="margin-top:18px">🛠️ '+t.stepsT+'</h3><ol class="steps">'+SP5.steps.map(function(x){return'<li>'+tr(x)+'</li>'}).join('')+'</ol><p class="note">'+tr(X.noPromise)+'</p></div>';
   return h;

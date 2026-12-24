@@ -154,7 +154,7 @@ def home(lang):
 </div>
 <figure class="hero-p"><picture><source media="(max-width:820px)" srcset="/media/orchard-16x10-s.webp 400w, /media/orchard-16x10.webp 640w" sizes="92vw" width="640" height="400"><img src="/media/orchard-4x5.webp" srcset="/media/orchard-4x5-s.webp 480w, /media/orchard-4x5.webp 640w" sizes="40vw" alt="{ {'gu':'દિવ્યેશભાઈનો કેરીથી લદાયેલો આંબાનો બગીચો, વલસાડ','hi':'दिव्येशभाई का फलों से लदा आम का बाग़, वलसाड','en':'Divyeshbhai’s mango orchard in Valsad, with fruit on the trees'}[lang] }" width="640" height="800" loading="lazy"></picture><figcaption>{ {'gu':'દિવ્યેશભાઈનો બગીચો, વલસાડ','hi':'दिव्येशभाई का बाग़, वलसाड','en':'Divyeshbhai’s orchard, Valsad'}[lang] }</figcaption></figure>
 </div></section>
-<section class="proof"><div class="wrap"><figure class="proofcard"><button class="reel-b" data-src="{VID}/divyesh.mp4" data-v="divyesh" aria-label="{esc(h['proof_n'])}: {esc(h['proof_l'])}"><img src="/media/divyesh-poster.webp" alt="" width="400" height="711" loading="lazy" decoding="async"><span class="play"></span></button><figcaption><span class="k">{h['proof_t']}</span><b>{h['proof_n']}</b><span>{h['proof_l']}</span><small>{h['proof_note']}</small></figcaption></figure></div></section>
+<section class="proof"><div class="wrap"><figure class="proofcard"><button class="reel-b" data-src="{VID}/divyesh.mp4" data-v="divyesh" aria-label="{esc(h['proof_n'])}: {esc(h['proof_l'])}"><img src="/media/divyesh-poster.webp" alt="" width="400" height="711" loading="lazy" decoding="async"><span class="play"></span></button><figcaption><span class="k">{h['proof_t']}</span><b>{h['proof_n']}</b><span>{h['proof_l']}</span><small>{h['proof_note']}</small></figcaption></figure><div class="voices">{voices_html(lang)}</div></div></section>
 <section class="agebox"><div class="wrap"><div class="agecard"><h2>{h['ages_q']}</h2><p>{h['ages_hint']}</p><div class="ages">{ages}</div></div></div></section>
 <section class="sec" id="year"><div class="wrap"><h2>{h['year_t']}</h2><p class="sub">{h['year_s']}</p>{yearbar(lang)}
 <div class="mrow"><div class="mcard" id="mcard">{month_card(lang, i)}</div><figure class="mimg"><img id="mc-img" src="/media/{STAGE_IMG[stage_of(i+1)]}" alt="" width="640" height="400" loading="lazy"></figure></div>{f'<p><a class="more" href="/calendar/">{h["read"]}</a></p>' if h['read'] else ''}</div></section>
@@ -173,22 +173,26 @@ def home(lang):
 
 
 # Pair dose, price ladder and payment terms, confirmed by the owner on 24 Dec 2026. Do not change without him.
+# Farmer reports confirmed by the owner on 24 Dec 2026. Individual experiences, never promises.
+VOICES = {"gu": [["સલીમભાઈ જુમા", "ગીર ગઢડા", "15 વર્ષથી પોતાના આંબાવાડિયામાં Immunity Mango Special અને Immunity Gold વાપરે છે. તેમના કહેવા મુજબ તેમની આવક વર્ષે વર્ષે વધી છે.", "ખેડૂતે અમને જણાવ્યું"], ["દેવાયતભાઈ ભુવા", "જેસર પાસે, ભાવનગર", "પાક લીધા પછી Immunity Granules અને Mango Special આપ્યું, પછી Mango Special + Gold નો છંટકાવ કર્યો. ડિસેમ્બર 2026ની શરૂઆતમાં તેમના બગીચામાં ફળ બેસી ગયાં હતાં.", "અમારી બગીચા મુલાકાતમાં જોયું"]], "hi": [["सलीमभाई जुमा", "गिर गढड़ा, गुजरात", "15 साल से अपने आम के बाग़ में Immunity Mango Special और Immunity Gold इस्तेमाल कर रहे हैं। उनके अनुसार उनकी आमदनी साल दर साल बढ़ी है।", "किसान ने हमें बताया"], ["देवायतभाई भुवा", "जेसर के पास, गुजरात", "तुड़ाई के बाद Immunity Granules और Mango Special दिया, फिर Mango Special + Gold का छिड़काव किया। दिसंबर 2026 की शुरुआत में उनके बाग़ में फल लग चुके थे।", "हमारे बाग़ दौरे में देखा"]], "en": [["Salim Bhai Juma", "Gir Gadhada, Gujarat", "Has used Immunity Mango Special and Immunity Gold in his orchard for 15 years. He tells us his income from it has grown year after year.", "Reported to us by the farmer"], ["Devayatbhai Bhuva", "near Jesar, Gujarat", "Gave Immunity Granules and Mango Special after harvest, then sprayed Mango Special + Gold. Fruit had set in his orchard by early December 2026.", "Seen on our orchard visit"]]}
+def voices_html(lang):
+    return "".join(f'<blockquote class="voice"><p>{esc(t)}</p><footer><b>{esc(n)}</b>, {esc(p)}<small>{esc(k)}</small></footer></blockquote>' for n, p, t, k in VOICES[lang]) + f'<p class="voice-n">{HOME[lang]["proof_note"]}</p>'
 PAIR = {
- "gu": dict(dose_t="ડોઝ (દરેક ઉત્પાદન, એક જ પંપમાં)", dose=[("મોર આવે છે, કે મોર લાવેલા આંબા", "15 લિટર પંપમાં 40 ml Mango Special + 40 ml Gold"), ("મોર નથી, નાના છોડ, કેરી બેસતી વખતે", "15 લિટર પંપમાં 50 ml + 50 ml"), ("મોટી ટાંકી", "200 લિટરમાં 250 ml, 500 લિટરમાં 500 ml, 1000 લિટરમાં 1000 ml (દરેક)")],
+ "gu": dict(dose_t="ડોઝ (દરેક ઉત્પાદન, એક જ પંપમાં)", dose=[("મોર આવે છે, કે મોર લાવેલા આંબા", "15 લિટર પંપમાં 40 ml Mango Special + 40 ml Gold"), ("મોર નથી, નાના છોડ, કેરી બેસતી વખતે", "15 લિટર પંપમાં 50 ml + 50 ml"), ("20 લિટર પંપ, દરેક અવસ્થાએ", "50 ml + 50 ml"), ("મોટી ટાંકી", "200 લિટરમાં 250 ml, 500 લિટરમાં 500 ml, 1000 લિટરમાં 1000 ml, 2000 લિટરમાં 2 L (દરેક)")],
    rounds="3 રાઉન્ડ સામાન્ય છે. ભારે પાક હોય ત્યારે કેરીની સાઇઝ અને ગુણવત્તા માટે 4થો રાઉન્ડ સૂચવી શકાય. નાના આંબામાં દર 15 થી 25 દિવસે છંટકાવ ફરી કરો. 1 વર્ષથી નાના છોડ માટે નિષ્ણાતની સલાહ લો.",
    price_t="જોડીના ભાવ", price=[("500 ml + 500 ml", "₹1,400 + કુરિયર", ""), ("1 L + 1 L", "₹1,860, ડિલિવરી ફ્રી", "best"), ("5 L + 5 L", "₹8,150, ડિલિવરી ફ્રી", "")],
    best="વધુ ફાયદાકારક: 500 ml ની જોડી કરતાં ફક્ત ₹460 વધુમાં બમણો જથ્થો, અને ડિલિવરી ફ્રી.",
    pay="ચુકવણી: UPI / QR થી એડવાન્સ, સ્ક્રીનશૉટ મોકલો, પછી માલ રવાના. COD નથી, કારણ કે સ્કીમનો ભાવ એડવાન્સ UPI ચુકવણી માટે છે. COD નો ચાર્જ કુરિયર કંપનીને જાય છે, તેમાં ન ખેડૂતને ફાયદો, ન કંપનીને.",
    gentle="Immunity Mango Special અને Immunity Gold આંબાનાં પાન, મોર અને કેરી પર હળવાં અને સુરક્ષિત છે. પરિણામ જમીન, હવામાન અને માવજત પ્રમાણે અલગ હોય છે; કોઈ ચોક્કસ પાકની ખાતરી નથી.",
    safety="મોર ખીલેલો હોય ત્યારે Chlorpyrifos કે Cypermethrin નો છંટકાવ ન કરો."),
- "hi": dict(dose_t="डोज़ (हर उत्पाद, एक ही पंप में)", dose=[("बौर आ रहा है, या बौर लाए गए पेड़", "15 लीटर पंप में 40 ml Mango Special + 40 ml Gold"), ("बौर नहीं, छोटे पेड़, फल लगते समय", "15 लीटर पंप में 50 ml + 50 ml"), ("बड़ा टैंक", "200 लीटर में 250 ml, 500 लीटर में 500 ml, 1000 लीटर में 1000 ml (हर एक)")],
+ "hi": dict(dose_t="डोज़ (हर उत्पाद, एक ही पंप में)", dose=[("बौर आ रहा है, या बौर लाए गए पेड़", "15 लीटर पंप में 40 ml Mango Special + 40 ml Gold"), ("बौर नहीं, छोटे पेड़, फल लगते समय", "15 लीटर पंप में 50 ml + 50 ml"), ("20 लीटर पंप, हर अवस्था में", "50 ml + 50 ml"), ("बड़ा टैंक", "200 लीटर में 250 ml, 500 लीटर में 500 ml, 1000 लीटर में 1000 ml, 2000 लीटर में 2 L (हर एक)")],
    rounds="3 राउंड सामान्य हैं। भारी फसल हो तो फल के आकार और गुणवत्ता के लिए चौथा राउंड सुझाया जा सकता है। छोटे पेड़ों में हर 15 से 25 दिन पर छिड़काव दोहराएँ। 1 साल से छोटे पौधों के लिए विशेषज्ञ से सलाह लें।",
    price_t="जोड़ी के भाव", price=[("500 ml + 500 ml", "₹1,400 + कूरियर", ""), ("1 L + 1 L", "₹1,860, डिलीवरी फ़्री", "best"), ("5 L + 5 L", "₹8,150, डिलीवरी फ़्री", "")],
    best="ज़्यादा फ़ायदेमंद: 500 ml की जोड़ी से सिर्फ़ ₹460 ज़्यादा में दोगुनी मात्रा, और डिलीवरी फ़्री।",
    pay="भुगतान: UPI / QR से एडवांस, स्क्रीनशॉट भेजें, फिर माल रवाना। COD नहीं, क्योंकि स्कीम का भाव एडवांस UPI भुगतान के लिए है। COD का चार्ज कूरियर कंपनी को जाता है, उसमें न किसान का फ़ायदा, न कंपनी का।",
    gentle="Immunity Mango Special और Immunity Gold आम के पत्तों, बौर और फलों पर सौम्य और सुरक्षित हैं। परिणाम मिट्टी, मौसम और देखभाल के अनुसार अलग होते हैं; किसी तय फसल की गारंटी नहीं।",
    safety="बौर खिला हो तब Chlorpyrifos या Cypermethrin का छिड़काव न करें।"),
- "en": dict(dose_t="Dose (each product, in the same pump)", dose=[("Flowering trees, or trees brought into flower", "40 ml Mango Special + 40 ml Gold per 15 litre pump"), ("No flowers yet, young trees, at fruit set", "50 ml + 50 ml per 15 litre pump"), ("Large tanks", "250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres")],
+ "en": dict(dose_t="Dose (each product, in the same pump)", dose=[("Flowering trees, or trees brought into flower", "40 ml Mango Special + 40 ml Gold per 15 litre pump"), ("No flowers yet, young trees, at fruit set", "50 ml + 50 ml per 15 litre pump"), ("20 litre pump, at every stage", "50 ml + 50 ml"), ("Large tanks", "250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres, 2 litres in 2,000 litres")],
    rounds="Three spray rounds are regular. For an extraordinary crop a fourth round may be suggested for better fruit size and quality. For young mango trees, repeat every 15 to 25 days. For trees under 1 year, ask our expert first.",
    price_t="Pair prices", price=[("500 ml + 500 ml", "₹1,400 + courier", ""), ("1 L + 1 L", "₹1,860, free delivery", "best"), ("5 L + 5 L", "₹8,150, free delivery", "")],
    best="Better value: only ₹460 more than the 500 ml pair for double the quantity, and delivery is free.",
@@ -196,12 +200,15 @@ PAIR = {
    gentle="Immunity Mango Special and Immunity Gold are gentle and safe on mango leaves, flowers and fruit. Results differ with soil, weather and care; no crop result is guaranteed.",
    safety="Do not spray chlorpyrifos or cypermethrin during active flowering."),
 }
+PAIR_FREE = {"gu": "500 ml ની જોડી 1 L ની જોડી સાથે લો તો તેની ડિલિવરી પણ ફ્રી.", "hi": "500 ml की जोड़ी 1 L की जोड़ी के साथ लें तो उसकी डिलीवरी भी फ़्री।", "en": "Buy the 500 ml pair together with a 1 L pair and its delivery is free too."}
+PAIR_FCO = {"gu": ["FCO માન્ય", "અમારી મંજૂરીઓ જુઓ", "https://www.gujaratbio.com/gu/quality"], "hi": ["FCO स्वीकृत", "हमारी मंज़ूरियाँ देखें", "https://www.gujaratbio.com/hi/quality"], "en": ["FCO approved", "See our approvals", "https://www.gujaratbio.com/quality"]}  # claim given by the owner on 24 Dec 2026
 def pair_html(lang, compact=False):
     p = PAIR[lang]
     dose = "".join(f"<tr><td>{esc(a)}</td><td><b>{esc(b)}</b></td></tr>" for a, b in p["dose"])
     price = "".join(f'<tr{" class=best" if c else ""}><td>{a}</td><td><b>{b}</b></td></tr>' for a, b, c in p["price"])
-    return (f'<div class="pairbox"><h3>{p["dose_t"]}</h3><table class="ptab">{dose}</table><p class="small">{p["rounds"]}</p>'
-            f'<p class="warn">⚠️ {p["safety"]}</p><h3>{p["price_t"]}</h3><table class="ptab">{price}</table><p class="small"><b>{p["best"]}</b></p>'
+    fco = PAIR_FCO[lang]
+    return (f'<div class="pairbox"><p>✅ <b>{fco[0]}</b> · <a href="{fco[2]}" rel="noopener">{fco[1]}</a></p><h3>{p["dose_t"]}</h3><table class="ptab">{dose}</table><p class="small">{p["rounds"]}</p>'
+            f'<p class="warn">⚠️ {p["safety"]}</p><h3>{p["price_t"]}</h3><table class="ptab">{price}</table><p class="small"><b>{p["best"]}</b> {PAIR_FREE[lang]}</p>'
             f'<p class="small">{p["pay"]}</p><p class="small">{p["gentle"]}</p></div>')
 
 def kit_band(lang):
