@@ -77,10 +77,10 @@ def footer(lang):
     chk = "/check/" + ("" if lang == "gu" else f"?lang={lang}")
     return f"""<footer class="foot"><div class="wrap foot-in">
 <div><a class="mark" href="/">{MANGO}<span>Mango Farming</span></a><p>{esc(h['co_s'])}</p></div>
-<ul><li><a href="{chk}">{t[0]}</a></li><li><a href="{ {"gu":"/guides/","hi":"/guides/","en":"/en/guides/"}[lang] }">{"માર્ગદર્શિકા" if lang=="gu" else "Guides" if lang=="en" else "Guides (ગુજરાતી)"}</a></li><li><a href="/calendar/">{"કેલેન્ડર" if lang=="gu" else "Calendar (ગુજરાતી)"}</a></li><li><a href="{FERT_PATH[lang]}">{ {"gu":"આંબાનું ખાતર","hi":"आम की खाद","en":"Mango fertilizer"}[lang] }</a></li><li><a href="/about/">{t[2]}</a></li><li><a href="/privacy/">{t[1]}</a></li></ul>
+<ul><li><a href="{chk}">{t[0]}</a></li><li><a href="{ {"gu":"/guides/","hi":"/guides/","en":"/en/guides/"}[lang] }">{"માર્ગદર્શિકા" if lang=="gu" else "Guides" if lang=="en" else "Guides (ગુજરાતી)"}</a></li><li><a href="/calendar/">{"કેલેન્ડર" if lang=="gu" else "Calendar (ગુજરાતી)"}</a></li><li><a href="{FERT_PATH[lang]}">{ {"gu":"આંબાનું ખાતર","hi":"आम की खाद","en":"Mango fertilizer"}[lang] }</a></li><li><a href="/about/">{t[2]}</a></li><li><a href="/privacy/">{t[1]}</a></li><li><a href="/login/">{ {"gu":"લૉગિન","hi":"लॉगिन","en":"Login"}[lang] }</a></li></ul>
 <div><p><b>WhatsApp / {"ફોન" if lang=="gu" else "फ़ोन" if lang=="hi" else "Phone"}</b><br><a href="{wa()}">99787 91167</a></p><p class="small">© Gujarat Bio Organics Pvt. Ltd., Bhavnagar, Gujarat</p></div>
 </div><p class="wrap small disclaim">{t[3]}</p></footer>
-<div class="sticky" id="sticky"><a class="btn" href="{chk}" data-track="sticky_check">{h['sticky']}</a><a class="btn wa" href="{wa()}" data-track="whatsapp_direct" aria-label="WhatsApp">{WA_ICON}</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="{chk}" data-track="sticky_check">{h['sticky']}</a><a class="btn wa" href="{wa(HOME[lang]['wa_hero'])}" data-track="whatsapp_direct">{WA_ICON}<span>WhatsApp</span></a></div>
 <div class="consent" id="consent" hidden><span>{ {'gu':'વેબસાઇટ સુધારવા અને જાહેરાત માપવા અમે cookies વાપરીએ છીએ.','hi':'वेबसाइट सुधारने और विज्ञापन मापने के लिए हम cookies का उपयोग करते हैं।','en':'We use cookies to improve the site and measure ads.'}[lang] }</span><div><button data-consent="no">{ {'gu':'જરૂરી જ','hi':'केवल जरूरी','en':'Necessary only'}[lang] }</button><button class="y" data-consent="yes">{ {'gu':'બરાબર','hi':'ठीक है','en':'OK'}[lang] }</button></div></div>
 <script>window.GBO_CFG={{pixel:"1658848235548809",capi:"https://filbmvtclfcrrvxckema.supabase.co/functions/v1/meta-event",consentKey:"mm_consent"}};</script><script src="/gbo-track.js?v={VER}" defer></script><script src="/site.js?v={VER}" defer></script>
 </body></html>"""
@@ -133,7 +133,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + 
 def home(lang):
     h = HOME[lang]; i = BUILD_MONTH; path = {"gu": "/", "hi": "/hi/", "en": "/en/"}[lang]
     chk = "/check/" + ("?" if lang == "gu" else f"?lang={lang}&")
-    ages = "".join(f'<a class="age" href="{chk}age={a}" data-track="age_chip">{a}<small> {h["yr"]}</small></a>' for a in AGES)
+    ages = "".join(f'<a class="age" href="{chk}age={a}" data-track="age_chip">{h["yr0"] if a == "0-1" else a.replace("-", "–")}<small>{"" if a == "0-1" else " " + h["yr"]}</small></a>' for a in AGES)
     idx = {"gu": 0, "hi": 1, "en": 2}[lang]
     tiles = "".join(f'<a class="tile" href="/guides/{s}/"><img src="/media/{sm(im)}" alt="" width="320" height="200" loading="lazy" decoding="async"><span>{esc(t[idx])}{h["gu_only"] and "<small>" + h["gu_only"] + "</small>"}</span></a>' for t, s, im in PROBLEMS)
     how = "".join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in h["how"])
@@ -146,13 +146,15 @@ def home(lang):
     body = header(lang, path) + f"""<main>
 <section class="hero"><div class="wrap hero-in">
 <div class="hero-t">
-<p class="live"><span class="pulse"></span><span id="hero-m">{MONTH[lang][i]}</span> · {h['month_label']}</p>
-<h1 id="hero-h">{esc(SEASON[lang][i][0])}</h1>
-<p class="hero-lead">{h['lead']}</p>
-<div class="hero-b"><a class="btn" href="{chk[:-1]}" data-track="hero_check">{h['cta']}</a><a class="ghost" href="#year">{h['see']}</a></div>
+<h1>{esc(h['h1'])}</h1>
+<p class="hero-lead">{esc(h['lead2'])}</p>
+<div class="hero-b"><a class="btn" href="{chk[:-1]}" data-track="hero_check">{h['cta1']}</a><a class="btn wa" href="{wa(h['wa_hero'])}" data-track="hero_whatsapp">{WA_ICON}<span>{h['cta2']}</span></a></div>
+<p class="trust">{h['trust']}</p>
+<p class="live"><span class="pulse"></span><span id="hero-m">{MONTH[lang][i]}</span> · <span id="hero-h">{esc(SEASON[lang][i][0])}</span></p>
 </div>
-<figure class="hero-p"><picture><source media="(max-width:820px)" srcset="/media/orchard-16x10-s.webp 400w, /media/orchard-16x10.webp 640w" sizes="92vw" width="640" height="400"><img src="/media/orchard-4x5.webp" srcset="/media/orchard-4x5-s.webp 480w, /media/orchard-4x5.webp 640w" sizes="40vw" alt="{ {'gu':'ફળથી લદાયેલો આંબાનો બગીચો','hi':'फलों से लदा आम का बाग़','en':'A mango orchard heavy with fruit'}[lang] }" width="640" height="800" fetchpriority="high"></picture><figcaption>{ {'gu':'દિવ્યેશભાઈનો બગીચો, વલસાડ','hi':'दिव्येशभाई का बाग़, वलसाड','en':'Divyeshbhai’s orchard, Valsad'}[lang] }</figcaption></figure>
+<figure class="hero-p"><picture><source media="(max-width:820px)" srcset="/media/orchard-16x10-s.webp 400w, /media/orchard-16x10.webp 640w" sizes="92vw" width="640" height="400"><img src="/media/orchard-4x5.webp" srcset="/media/orchard-4x5-s.webp 480w, /media/orchard-4x5.webp 640w" sizes="40vw" alt="{ {'gu':'દિવ્યેશભાઈનો કેરીથી લદાયેલો આંબાનો બગીચો, વલસાડ','hi':'दिव्येशभाई का फलों से लदा आम का बाग़, वलसाड','en':'Divyeshbhai’s mango orchard in Valsad, with fruit on the trees'}[lang] }" width="640" height="800" loading="lazy"></picture><figcaption>{ {'gu':'દિવ્યેશભાઈનો બગીચો, વલસાડ','hi':'दिव्येशभाई का बाग़, वलसाड','en':'Divyeshbhai’s orchard, Valsad'}[lang] }</figcaption></figure>
 </div></section>
+<section class="proof"><div class="wrap"><figure class="proofcard"><button class="reel-b" data-src="{VID}/divyesh.mp4" data-v="divyesh" aria-label="{esc(h['proof_n'])}: {esc(h['proof_l'])}"><img src="/media/divyesh-poster.webp" alt="" width="400" height="711" loading="lazy" decoding="async"><span class="play"></span></button><figcaption><span class="k">{h['proof_t']}</span><b>{h['proof_n']}</b><span>{h['proof_l']}</span><small>{h['proof_note']}</small></figcaption></figure></div></section>
 <section class="agebox"><div class="wrap"><div class="agecard"><h2>{h['ages_q']}</h2><p>{h['ages_hint']}</p><div class="ages">{ages}</div></div></div></section>
 <section class="sec" id="year"><div class="wrap"><h2>{h['year_t']}</h2><p class="sub">{h['year_s']}</p>{yearbar(lang)}
 <div class="mrow"><div class="mcard" id="mcard">{month_card(lang, i)}</div><figure class="mimg"><img id="mc-img" src="/media/{STAGE_IMG[stage_of(i+1)]}" alt="" width="640" height="400" loading="lazy"></figure></div>{f'<p><a class="more" href="/calendar/">{h["read"]}</a></p>' if h['read'] else ''}</div></section>
@@ -163,16 +165,50 @@ def home(lang):
 {ask_band(lang)}
 {guides}
 <section class="sec tint"><div class="wrap narrow"><h2>{h['faq_t']}</h2>{faq_html(h['faq'])}</div></section>
-<section class="sec"><div class="wrap narrow co"><img src="/media/bottle.jpg" alt="Immunity Mango Special" width="80" height="184" loading="lazy"><div><h2 class="h3">{h['co_t']}</h2><p>{h['co_s']}</p><a class="btn wa" href="{wa()}" data-track="whatsapp_direct">{WA_ICON} WhatsApp 99787 91167</a></div></div></section>
+<section class="sec"><div class="wrap narrow co"><img src="/media/bottle.jpg" alt="Immunity Mango Special" width="80" height="184" loading="lazy"><div><h2 class="h3">{h['co_t']}</h2><p>{h['co_s']}</p><a class="btn wa" href="{wa(h['wa_hero'])}" data-track="whatsapp_direct">{WA_ICON} WhatsApp 99787 91167</a></div></div></section>
 </main>
 <script type="application/json" id="season">{season_json(lang)}</script>
 """ + footer(lang)
     return head(lang, h["title"], h["desc"], path, ld, alt) + body
 
+
+# Pair dose, price ladder and payment terms, confirmed by the owner on 24 Dec 2026. Do not change without him.
+PAIR = {
+ "gu": dict(dose_t="ડોઝ (દરેક ઉત્પાદન, એક જ પંપમાં)", dose=[("મોર આવે છે, કે મોર લાવેલા આંબા", "15 લિટર પંપમાં 40 ml Mango Special + 40 ml Gold"), ("મોર નથી, નાના છોડ, કેરી બેસતી વખતે", "15 લિટર પંપમાં 50 ml + 50 ml"), ("મોટી ટાંકી", "200 લિટરમાં 250 ml, 500 લિટરમાં 500 ml, 1000 લિટરમાં 1000 ml (દરેક)")],
+   rounds="3 રાઉન્ડ સામાન્ય છે. ભારે પાક હોય ત્યારે કેરીની સાઇઝ અને ગુણવત્તા માટે 4થો રાઉન્ડ સૂચવી શકાય. નાના આંબામાં દર 15 થી 25 દિવસે છંટકાવ ફરી કરો. 1 વર્ષથી નાના છોડ માટે નિષ્ણાતની સલાહ લો.",
+   price_t="જોડીના ભાવ", price=[("500 ml + 500 ml", "₹1,400 + કુરિયર", ""), ("1 L + 1 L", "₹1,860, ડિલિવરી ફ્રી", "best"), ("5 L + 5 L", "₹8,150, ડિલિવરી ફ્રી", "")],
+   best="વધુ ફાયદાકારક: 500 ml ની જોડી કરતાં ફક્ત ₹460 વધુમાં બમણો જથ્થો, અને ડિલિવરી ફ્રી.",
+   pay="ચુકવણી: UPI / QR થી એડવાન્સ, સ્ક્રીનશૉટ મોકલો, પછી માલ રવાના. COD નથી, કારણ કે સ્કીમનો ભાવ એડવાન્સ UPI ચુકવણી માટે છે. COD નો ચાર્જ કુરિયર કંપનીને જાય છે, તેમાં ન ખેડૂતને ફાયદો, ન કંપનીને.",
+   gentle="Immunity Mango Special અને Immunity Gold આંબાનાં પાન, મોર અને કેરી પર હળવાં અને સુરક્ષિત છે. પરિણામ જમીન, હવામાન અને માવજત પ્રમાણે અલગ હોય છે; કોઈ ચોક્કસ પાકની ખાતરી નથી.",
+   safety="મોર ખીલેલો હોય ત્યારે Chlorpyrifos કે Cypermethrin નો છંટકાવ ન કરો."),
+ "hi": dict(dose_t="डोज़ (हर उत्पाद, एक ही पंप में)", dose=[("बौर आ रहा है, या बौर लाए गए पेड़", "15 लीटर पंप में 40 ml Mango Special + 40 ml Gold"), ("बौर नहीं, छोटे पेड़, फल लगते समय", "15 लीटर पंप में 50 ml + 50 ml"), ("बड़ा टैंक", "200 लीटर में 250 ml, 500 लीटर में 500 ml, 1000 लीटर में 1000 ml (हर एक)")],
+   rounds="3 राउंड सामान्य हैं। भारी फसल हो तो फल के आकार और गुणवत्ता के लिए चौथा राउंड सुझाया जा सकता है। छोटे पेड़ों में हर 15 से 25 दिन पर छिड़काव दोहराएँ। 1 साल से छोटे पौधों के लिए विशेषज्ञ से सलाह लें।",
+   price_t="जोड़ी के भाव", price=[("500 ml + 500 ml", "₹1,400 + कूरियर", ""), ("1 L + 1 L", "₹1,860, डिलीवरी फ़्री", "best"), ("5 L + 5 L", "₹8,150, डिलीवरी फ़्री", "")],
+   best="ज़्यादा फ़ायदेमंद: 500 ml की जोड़ी से सिर्फ़ ₹460 ज़्यादा में दोगुनी मात्रा, और डिलीवरी फ़्री।",
+   pay="भुगतान: UPI / QR से एडवांस, स्क्रीनशॉट भेजें, फिर माल रवाना। COD नहीं, क्योंकि स्कीम का भाव एडवांस UPI भुगतान के लिए है। COD का चार्ज कूरियर कंपनी को जाता है, उसमें न किसान का फ़ायदा, न कंपनी का।",
+   gentle="Immunity Mango Special और Immunity Gold आम के पत्तों, बौर और फलों पर सौम्य और सुरक्षित हैं। परिणाम मिट्टी, मौसम और देखभाल के अनुसार अलग होते हैं; किसी तय फसल की गारंटी नहीं।",
+   safety="बौर खिला हो तब Chlorpyrifos या Cypermethrin का छिड़काव न करें।"),
+ "en": dict(dose_t="Dose (each product, in the same pump)", dose=[("Flowering trees, or trees brought into flower", "40 ml Mango Special + 40 ml Gold per 15 litre pump"), ("No flowers yet, young trees, at fruit set", "50 ml + 50 ml per 15 litre pump"), ("Large tanks", "250 ml of each in 200 litres, 500 ml in 500 litres, 1,000 ml in 1,000 litres")],
+   rounds="Three spray rounds are regular. For an extraordinary crop a fourth round may be suggested for better fruit size and quality. For young mango trees, repeat every 15 to 25 days. For trees under 1 year, ask our expert first.",
+   price_t="Pair prices", price=[("500 ml + 500 ml", "₹1,400 + courier", ""), ("1 L + 1 L", "₹1,860, free delivery", "best"), ("5 L + 5 L", "₹8,150, free delivery", "")],
+   best="Better value: only ₹460 more than the 500 ml pair for double the quantity, and delivery is free.",
+   pay="Payment: advance by UPI / QR, send the screenshot, then we dispatch. There is no COD, because the scheme price is for advance UPI payment. COD charges go to the courier company and benefit neither the farmer nor us.",
+   gentle="Immunity Mango Special and Immunity Gold are gentle and safe on mango leaves, flowers and fruit. Results differ with soil, weather and care; no crop result is guaranteed.",
+   safety="Do not spray chlorpyrifos or cypermethrin during active flowering."),
+}
+def pair_html(lang, compact=False):
+    p = PAIR[lang]
+    dose = "".join(f"<tr><td>{esc(a)}</td><td><b>{esc(b)}</b></td></tr>" for a, b in p["dose"])
+    price = "".join(f'<tr{" class=best" if c else ""}><td>{a}</td><td><b>{b}</b></td></tr>' for a, b, c in p["price"])
+    return (f'<div class="pairbox"><h3>{p["dose_t"]}</h3><table class="ptab">{dose}</table><p class="small">{p["rounds"]}</p>'
+            f'<p class="warn">⚠️ {p["safety"]}</p><h3>{p["price_t"]}</h3><table class="ptab">{price}</table><p class="small"><b>{p["best"]}</b></p>'
+            f'<p class="small">{p["pay"]}</p><p class="small">{p["gentle"]}</p></div>')
+
 def kit_band(lang):
     t = KIT_T[lang]
     imgs = "".join(f'<img src="/media/{p["img"]}" alt="{p["name"]}" width="{w}" height="300" loading="lazy">' for p, w in zip([x for x in KIT_PRODUCTS if x["img"]], (250, 130, 130)))
-    return f'<section class="sec tint"><div class="wrap kitband"><div><h2>{t[0]}</h2><p class="sub">{t[1]}</p><a class="btn" href="/mango-kit/" data-track="home_kit">{t[2]}</a></div><div class="kitimgs">{imgs}</div></div></section>'
+    chk = "/check/" + ("" if lang == "gu" else f"?lang={lang}")
+    return f'<section class="sec tint" id="pair"><div class="wrap kitband"><div><h2>{t[0]}</h2><p class="sub">{t[1]}</p>{pair_html(lang)}<div class="hero-b"><a class="btn" href="{chk}" data-track="pair_check">{HOME[lang]["cta1"]}</a><a class="ghost dark" href="/mango-kit/" data-track="home_kit">{t[2]}</a></div></div><div class="kitimgs">{imgs}</div></div></section>'
 
 def ask_band(lang):
     t = ASK[lang]; chk = "/check/" + ("" if lang == "gu" else f"?lang={lang}")
@@ -193,15 +229,16 @@ def kit():
         img = f'<img src="/media/{x["img"]}" alt="{x["name"]}" loading="lazy" width="200" height="300">' if x["img"] else '<div class="noimg">🧪</div>'
         cards += f'<article class="pcard"><div class="pimg">{img}</div><div><p class="role">{x["role"]}</p><h3>{x["name"]}</h3><p>{x["what"]}</p><p class="small"><b>કોના માટે:</b> {", ".join(x["for_"])}</p><p class="pack"><b>પૅક સાઇઝ:</b> {x["pack"]}</p><p class="small"><a href="https://www.gujaratbio.com/gu/products/{x["slug"]}">{x["name"]}: લેબલ અને વિગત gujaratbio.com પર</a></p></div></article>'
     drows = "".join(f"<tr><td>{a} વર્ષ</td><td>{g} g</td><td>{ml} ml</td><td>{int(ml)/2:g} ml</td></tr>" for a, g, ml in d)
-    srows = "".join(f"<tr><td>{w} L</td><td>{ml} ml</td><td>{ml} ml</td></tr>" for k, w, ml in sp)
+    srows = "<tr><td>15 L (મોર વખતે)</td><td>40 ml</td><td>40 ml</td></tr><tr><td>15 L (મોર નથી, નાના છોડ, કેરી બેસતી વખતે)</td><td>50 ml</td><td>50 ml</td></tr>" + "".join(f"<tr><td>{w} L</td><td>{ml} ml</td><td>{ml} ml</td></tr>" for k, w, ml in sp if k != "15")
     steps = ["આંબાના ઘેરાવા / ડ્રિપ લાઇન પાસે ગોળ રિંગ બનાવો.", "Immunity Granules રિંગમાં સરખા આપો.", "Mango Special અને (લીધું હોય તો) NPK Biofertilizer પાણીમાં ભેળવો.", "આ દ્રાવણ રિંગમાં આપો, માટીથી ઢાંકો અને પિયત આપો."]
     ld = [crumbs([("Mango Farming", "/"), ("Immunity Mango Kit", p)]), faq_ld(KIT_FAQ), ORG]
     return p, head("gu", "Immunity Mango Kit: આંબા માટે ઉત્પાદનો, ડોઝ, પૅક સાઇઝ | Mango Farming", "Immunity Mango Kit: Granules, Mango Special, NPK Biofertilizer અને Gold. આંબાની ઉંમર પ્રમાણે છોડ દીઠ ડોઝ, વાપરવાની રીત, પૅક સાઇઝ અને ખેડૂતોના વિડિયો.", p, ld, img="/media/p-immunity-mango-special.webp") + header("gu", p) + f"""<main>
 <section class="ghero"><div class="wrap ghero-in"><div><nav class="bc"><a href="/">Mango Farming</a> › મેંગો કિટ</nav><h1>Immunity Mango Kit</h1>
-<p class="lead">જમીન, મૂળ અને આંબા માટે ચાર ઉત્પાદનો. તમારા આંબાની ઉંમર અને સંખ્યા પ્રમાણે જથ્થો, મફત ચકાસણીમાં તરત.</p>
+<p class="lead">મુખ્ય જોડી Immunity Mango Special + Immunity Gold (પાન પર છંટકાવ). જમીન અને મૂળ માટે Immunity Granules અને Immunity NPK Biofertilizer. તમારા બગીચા માટેનો જથ્થો મફત ચકાસણીમાં તરત.</p>
 <div class="hero-b"><a class="btn" href="/check/" data-track="kit_check">મારો જથ્થો ગણો</a><a class="ghost" href="{wa("નમસ્તે, Immunity Mango Kit વિશે જાણવું છે.")}" data-track="kit_whatsapp">ભાવ WhatsApp પર પૂછો</a></div></div>
 <figure class="kitfig">{"".join(f'<img src="/media/{x["img"]}" alt="{x["name"]}" width="{w}" height="300">' for x, w in zip([y for y in KIT_PRODUCTS if y["img"]], (250, 130, 130)))}</figure></div></section>
-<section class="sec"><div class="wrap"><h2>કિટમાં શું છે</h2><div class="pcards">{cards}</div></div></section>
+<section class="sec tint"><div class="wrap narrow"><h2>મુખ્ય જોડી: Immunity Mango Special + Immunity Gold</h2><p class="sub">બંને એક જ પંપમાં, પાન પર છંટકાવ. Granules અને NPK Biofertilizer જમીન અને મૂળ માટે છે, ટીમ સૂચવે ત્યારે.</p>{pair_html("gu")}</div></section>
+<section class="sec"><div class="wrap"><h2>કિટનાં ચાર ઉત્પાદન</h2><div class="pcards">{cards}</div></div></section>
 <section class="sec tint"><div class="wrap narrow prose"><h2 id="how">વાપરવાની રીત</h2><ol>{"".join(f"<li>{s}</li>" for s in steps)}</ol>
 <h3>આંબાની ઉંમર પ્રમાણે છોડ દીઠ જથ્થો</h3><p class="small">આ અમારા ડોઝ ચાર્ટનો સામાન્ય ("આપની સલાહ પ્રમાણે") જથ્થો છે. તમારા જવાબો પ્રમાણે ચકાસણીમાં જથ્થો થોડો બદલાઈ શકે.</p>
 <table><thead><tr><th>આંબાની ઉંમર</th><th>Immunity Granules (રિંગમાં)</th><th>Mango Special (ડ્રેન્ચિંગ)</th><th>NPK Biofertilizer (લીધું હોય તો)</th></tr></thead><tbody>{drows}</tbody></table>

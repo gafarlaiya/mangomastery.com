@@ -403,6 +403,7 @@ SOURCES = [
 # ---- Home strings (gu / hi / en) ----
 HOME = {
 "gu": dict(
+  h1='ફાલ ઓછો આવે છે? ફળ ખરી પડે છે? પહેલા કારણ સમજો, પછી સારવાર નક્કી કરો.', lead2='આંબાની ખેતી સામાન્ય ખેતી જેવી નથી. યોગ્ય અવસ્થાએ યોગ્ય પોષણ જ પાક નક્કી કરે છે. 5 નાના સવાલના જવાબ આપો અને તરત જુઓ કે તમારા બગીચામાં શું થઈ રહ્યું હોઈ શકે.', cta1='મફત બગીચા ચકાસણી — 2 મિનિટ', cta2='બગીચાનો ફોટો WhatsApp પર મોકલો', trust='Gujarat Bio Organics, ભાવનગર • 2006 થી ખેડૂતો સાથે', wa_hero='નમસ્તે, મારા આંબાના બગીચાનો ફોટો મોકલું છું. પાક: આંબો. મહેરબાની કરી માર્ગદર્શન આપો.', proof_t='ખેડૂત પોતે કહે છે', proof_n='દિવ્યેશભાઈ, વલસાડ', proof_l='પોતાના ફળથી લદાયેલા બગીચાની મુલાકાત, પોતાના શબ્દોમાં.', proof_note='ખેડૂતનો પોતાનો અનુભવ. જમીન, હવામાન અને માવજત પ્રમાણે પરિણામ અલગ હોઈ શકે.', sticky_wa='WhatsApp', yr0='1 વર્ષથી નાના',
   title="Mango Farming | આંબાના બગીચાની મફત ચકાસણી અને મહિના પ્રમાણે માવજત",
   desc="આંબાની ઉંમર અને તકલીફ જણાવો, છોડ દીઠ પ્લાન મફત મેળવો. ઉપરાંત કેસર આંબા માટે મહિના પ્રમાણે શું કરવું, મોર, ફળ ખરવા, મધિયો અને છારો પર ગુજરાતી માર્ગદર્શન.",
   now="હવે", lead="આ મહિને બગીચામાં શું કરવું તે નીચે જુઓ. તમારા આંબા માટે છોડ દીઠ પ્લાન 2 મિનિટમાં મફત મેળવો.", see="આ મહિનાનું કામ", you_here="તમે અહીં", month_label="આ મહિને બગીચામાં",
@@ -411,7 +412,7 @@ HOME = {
   year_t="આંબાનું આખું વર્ષ, એક નજરે", year_s="કયો મહિનો પસંદ કરો અને જુઓ તે સમયે બગીચામાં શું કરવું.", read="આખું કેલેન્ડર જુઓ",
   prob_t="બગીચામાં શું દેખાય છે?", prob_s="તમારી તકલીફ પર ટૅપ કરો.",
   vid_t="ખેડૂતો પોતે શું કહે છે", vid_s="તેમના બગીચા, તેમના શબ્દો.", vid_note="દરેક વિડિયો ખેડૂતનો પોતાનો અનુભવ છે. જમીન, હવામાન અને માવજત પ્રમાણે પરિણામ અલગ હોઈ શકે.",
-  how_t="ચકાસણી કેવી રીતે ચાલે છે", how=[("બગીચા વિશે કહો", "આંબાની ઉંમર, સંખ્યા અને હાલની તકલીફ. 10 સરળ સવાલ."), ("તમારો પ્લાન જુઓ", "છોડ દીઠ જથ્થો, આખા બગીચા માટે કુલ જથ્થો અને વાપરવાની રીત."), ("ટીમ સાથે વાત કરો", "પ્લાન WhatsApp પર મોકલો, ફોટા મોકલો અને સવાલ પૂછો.")],
+  how_t="ચકાસણી કેવી રીતે ચાલે છે", how=[("બગીચા વિશે કહો", "આંબાની ઉંમર, સંખ્યા અને હાલની તકલીફ. 5 નાના સવાલ."), ("તમારો પ્લાન જુઓ", "છોડ દીઠ જથ્થો, આખા બગીચા માટે કુલ જથ્થો અને વાપરવાની રીત."), ("ટીમ સાથે વાત કરો", "પ્લાન WhatsApp પર મોકલો, ફોટા મોકલો અને સવાલ પૂછો.")],
   faq_t="વારંવાર પુછાતા પ્રશ્નો",
   faq=[("ચકાસણી ખરેખર મફત છે?", "હા. જવાબ આપવામાં લગભગ 2 મિનિટ લાગે છે અને પ્લાન તરત સ્ક્રીન પર દેખાય છે."),
        ("પ્લાનમાં શું મળે છે?", "તમારા આંબાની ઉંમર અને સંખ્યા પ્રમાણે Immunity ઉત્પાદનોનો છોડ દીઠ અને કુલ જથ્થો, અને વાપરવાની રીત."),
@@ -421,6 +422,7 @@ HOME = {
   guides_t="આંબાની માર્ગદર્શિકા", nav=[("/calendar/", "કેલેન્ડર"), ("/guides/", "માર્ગદર્શિકા"), ("/mango-kit/", "મેંગો કિટ"), ("/stories/", "ખેડૂતોના અનુભવ"), ("/ask/", "નિષ્ણાતને પૂછો")],
   sticky="મફત ચકાસણી", gu_only=""),
 "hi": dict(
+  h1='बौर कम आता है? फल झड़ जाते हैं? पहले कारण समझें, फिर इलाज तय करें।', lead2='आम की खेती आम खेती जैसी नहीं है। सही अवस्था में सही पोषण ही फसल तय करता है। 5 छोटे सवालों के जवाब दें और तुरंत देखें कि आपके बाग़ में क्या हो रहा हो सकता है।', cta1='मुफ़्त बाग़ जाँच — 2 मिनट', cta2='बाग़ की फ़ोटो WhatsApp पर भेजें', trust='Gujarat Bio Organics, भावनगर • 2006 से किसानों के साथ', wa_hero='नमस्ते, मैं अपने आम के बाग़ की फ़ोटो भेज रहा हूँ। फसल: आम। कृपया मार्गदर्शन करें।', proof_t='किसान ख़ुद बताते हैं', proof_n='दिव्येशभाई, वलसाड', proof_l='फलों से लदे अपने बाग़ की सैर, अपने शब्दों में।', proof_note='किसान का अपना अनुभव। मिट्टी, मौसम और देखभाल के अनुसार परिणाम अलग हो सकते हैं।', sticky_wa='WhatsApp', yr0='1 साल से छोटे',
   title="Mango Farming | आम के बाग़ की मुफ़्त जाँच और महीने के हिसाब से देखभाल",
   desc="पेड़ की उम्र और समस्या बताइए, प्रति पेड़ प्लान मुफ़्त पाइए. साथ में आम के बाग़ के लिए महीने के अनुसार काम, बौर, फल गिरना, फुदका और खर्रा पर जानकारी.",
   now="अभी", lead="इस महीने बाग़ में क्या करें, नीचे देखिए. अपने पेड़ों के लिए प्रति पेड़ प्लान 2 मिनट में मुफ़्त पाइए.", see="इस महीने का काम", you_here="आप यहाँ", month_label="इस महीने बाग़ में",
@@ -429,7 +431,7 @@ HOME = {
   year_t="आम का पूरा साल, एक नज़र में", year_s="कोई महीना चुनिए और देखिए उस समय बाग़ में क्या करें.", read="",
   prob_t="बाग़ में क्या दिख रहा है?", prob_s="अपनी समस्या पर टैप करें (जानकारी गुजराती में).",
   vid_t="किसान ख़ुद क्या कहते हैं", vid_s="उनके बाग़, उनके शब्द.", vid_note="हर वीडियो किसान का अपना अनुभव है. मिट्टी, मौसम और देखभाल के अनुसार परिणाम अलग हो सकते हैं.",
-  how_t="जाँच कैसे होती है", how=[("बाग़ के बारे में बताइए", "पेड़ की उम्र, संख्या और अभी की समस्या. 10 आसान सवाल."), ("अपना प्लान देखिए", "प्रति पेड़ मात्रा, पूरे बाग़ की कुल मात्रा और इस्तेमाल का तरीका."), ("टीम से बात कीजिए", "प्लान WhatsApp पर भेजिए, फ़ोटो भेजिए और सवाल पूछिए.")],
+  how_t="जाँच कैसे होती है", how=[("बाग़ के बारे में बताइए", "पेड़ की उम्र, संख्या और अभी की समस्या. 5 छोटे सवाल."), ("अपना प्लान देखिए", "प्रति पेड़ मात्रा, पूरे बाग़ की कुल मात्रा और इस्तेमाल का तरीका."), ("टीम से बात कीजिए", "प्लान WhatsApp पर भेजिए, फ़ोटो भेजिए और सवाल पूछिए.")],
   faq_t="अक्सर पूछे जाने वाले सवाल",
   faq=[("क्या जाँच सच में मुफ़्त है?", "हाँ. जवाब देने में लगभग 2 मिनट लगते हैं और प्लान तुरंत स्क्रीन पर दिखता है."),
        ("प्लान में क्या मिलता है?", "आपके पेड़ों की उम्र और संख्या के अनुसार Immunity उत्पादों की प्रति पेड़ और कुल मात्रा, और इस्तेमाल का तरीका."),
@@ -438,6 +440,7 @@ HOME = {
   guides_t="", nav=[("/hi/#year", "कैलेंडर"), ("/mango-kit/", "मैंगो किट"), ("/hi/#videos", "किसानों के अनुभव"), ("/ask/", "एक्सपर्ट से पूछें")],
   sticky="मुफ़्त जाँच", gu_only=" (ગુજરાતી)"),
 "en": dict(
+  h1='Few flowers? Fruit dropping? Understand the cause first, then decide the treatment.', lead2='Mango farming is not like general farming. The right nutrition at the right stage decides the crop. Answer 5 short questions and see what may be happening in your orchard.', cta1='Free orchard check — 2 minutes', cta2='Send orchard photo on WhatsApp', trust='Gujarat Bio Organics, Bhavnagar • working with farmers since 2006', wa_hero='Namaste, I am sending a photo of my mango orchard. Crop: mango. Please guide me.', proof_t="In the farmer's own words", proof_n='Divyeshbhai, Valsad', proof_l='A walk through his fruiting orchard, in his own words.', proof_note="The farmer's own experience. Results differ with soil, weather and care.", sticky_wa='WhatsApp', yr0='Under 1 year',
   title="Mango Farming | Free mango orchard check and month-by-month care",
   desc="Tell us your trees' age and problem and get a per-tree plan free. Plus month-by-month care for Kesar mango: flowering, fruit drop, hoppers and powdery mildew.",
   now="Now", lead="See what to do in the orchard this month below. Get a per-tree plan for your trees in 2 minutes, free.", see="This month's work", you_here="You are here", month_label="In the orchard this month",
@@ -446,7 +449,7 @@ HOME = {
   year_t="The mango year at a glance", year_s="Pick a month to see what to do in the orchard.", read="",
   prob_t="What do you see in the orchard?", prob_s="Tap your problem (guides are in Gujarati).",
   vid_t="What farmers say", vid_s="Their orchards, their words.", vid_note="Each video is the farmer's own experience. Results differ with soil, weather and care.",
-  how_t="How the check works", how=[("Tell us about the orchard", "Tree age, number of trees and the current problem. 10 easy questions."), ("See your plan", "Quantity per tree, total for the orchard and how to apply."), ("Talk to the team", "Send the plan on WhatsApp, send photos, ask questions.")],
+  how_t="How the check works", how=[("Tell us about the orchard", "Tree age, number of trees and the current problem. 5 short questions."), ("See your plan", "Quantity per tree, total for the orchard and how to apply."), ("Talk to the team", "Send the plan on WhatsApp, send photos, ask questions.")],
   faq_t="Questions farmers ask",
   faq=[("Is the check really free?", "Yes. It takes about 2 minutes and the plan shows on screen right away."),
        ("What is in the plan?", "Per-tree and total quantities of Immunity products for your trees' age and number, and how to apply them."),
@@ -455,7 +458,7 @@ HOME = {
   guides_t="", nav=[("/en/guides/", "Guides"), ("/en/#year", "Calendar"), ("/mango-kit/", "Mango Kit"), ("/en/#videos", "Farmer stories"), ("/ask/", "Ask an expert")],
   sticky="Free check", gu_only=" (Gujarati)"),
 }
-AGES = ['0-1', '1-2', '2-4', '4-7', '7-12', '12-20', '20-30', '30-40', '40-50', '50-60', '60+']
+AGES = ['0-1', '1-4', '4-7', '7-12', '12-20', '20+']  # 6 ranges since 24 Dec 2026 (the check maps the old 11)
 
 
 # ---- Ask a Mango Expert (home band) ----
@@ -464,9 +467,9 @@ ASK = {
  "hi": ("मैंगो एक्सपर्ट से पूछें", "आम की किसी भी समस्या के लिए हमारे विशेषज्ञ से सीधे बात करें. मुफ़्त.", ("फ़ोटो भेजें", "फ़ोन करें", "मुझे फ़ोन करें")),
  "en": ("Ask a Mango Expert", "Talk directly to our mango expert about any orchard problem. Free.", ("Send a photo", "Call us", "Call me back")),
 }
-KIT_T = {"gu": ("Immunity Mango Kit", "જમીન, મૂળ અને આંબા માટે ચાર ઉત્પાદનોનો સેટ. તમારા આંબાની ઉંમર અને સંખ્યા પ્રમાણે જથ્થો.", "કિટ વિશે જાણો"),
-         "hi": ("Immunity Mango Kit", "मिट्टी, जड़ और पेड़ के लिए चार उत्पादों का सेट. पेड़ों की उम्र और संख्या के अनुसार मात्रा.", "किट के बारे में (ગુજરાતી)"),
-         "en": ("Immunity Mango Kit", "Four products for soil, roots and the tree. Quantities follow your trees' age and number.", "About the kit (Gujarati)")}
+KIT_T = {"gu": ("Immunity Mango Special + Immunity Gold", "આંબા માટેની મુખ્ય જોડી: બંને એક જ પંપમાં, પાન પર છંટકાવ. જમીન અને મૂળ માટે ટીમ ક્યારેક Immunity Granules (રિંગમાં) અને Immunity NPK Biofertilizer (ડ્રેન્ચિંગમાં) પણ સૂચવે છે. આ ચાર મળીને Immunity Mango Kit.", "ડોઝ, પૅક અને ભાવ જુઓ"),
+         "hi": ("Immunity Mango Special + Immunity Gold", "आम के लिए मुख्य जोड़ी: दोनों एक ही पंप में, पत्तों पर छिड़काव। मिट्टी और जड़ के लिए टीम कभी-कभी Immunity Granules (रिंग में) और Immunity NPK Biofertilizer (ड्रेंचिंग में) भी सुझाती है। ये चारों मिलकर Immunity Mango Kit हैं।", "डोज़, पैक और भाव (ગુજરાતી)"),
+         "en": ("Immunity Mango Special + Immunity Gold", "The main pair for mango: both go in the same pump as a foliar spray. For soil and roots, the team sometimes also suggests Immunity Granules (in the ring) and Immunity NPK Biofertilizer (in drenching water). Together these four are the Immunity Mango Kit.", "Dose, packs and price (Gujarati)")}
 
 # ---- Immunity Mango Kit page (Gujarati). Pack sizes from the product list; doses from the dose chart in calc.js ----
 KIT_PRODUCTS = [
@@ -485,7 +488,7 @@ KIT_PRODUCTS = [
 ]
 KIT_FAQ = [
  ("મારા બગીચા માટે કેટલું જોઈએ?", "મફત ચકાસણીમાં આંબાની ઉંમર અને સંખ્યા જણાવો. છોડ દીઠ અને આખા બગીચા માટેનો જથ્થો તરત દેખાશે."),
- ("ભાવ કેટલો છે?", "ભાવ અને ડિલિવરી માટે WhatsApp 99787 91167 પર પૂછો. તમારો પ્લાન મોકલશો તો આખા બગીચાનો હિસાબ આપીશું."),
+ ("ભાવ કેટલો છે?", "Mango Special + Gold ની જોડી: 500 ml + 500 ml ₹1,400 + કુરિયર, 1 L + 1 L ₹1,860 ડિલિવરી ફ્રી, 5 L + 5 L ₹8,150 ડિલિવરી ફ્રી. Granules અને NPK Biofertilizer ના ભાવ WhatsApp 99787 91167 પર પૂછો."),
  ("ક્યારે આપવું?", "સમય બગીચાની સ્થિતિ અને મહિના પ્રમાણે બદલાય છે. તમારા પ્લાન સાથે અમારી ટીમ સમય જણાવશે."),
  ("શું કેસર સિવાયની જાતમાં ચાલે?", "હા, Mango Special આંબાની બધી જાતો માટે છે. ચીકુ, જામફળ જેવાં ફળઝાડમાં પણ વપરાય છે."),
 ]
