@@ -39,7 +39,8 @@ if(st){var y0=0;window.addEventListener('scroll',function(){var s=window.scrollY
 
 /* consent */
 var cb=$('consent'),c=null;try{c=localStorage.getItem('mm_consent')}catch(x){c='no'}
-if(cb&&!c)cb.hidden=false;
+/* slim banner, shown only after the visitor scrolls past the first screen or after 8 seconds, so it never covers the hero buttons */
+if(cb&&!c){var shown=0,showCb=function(){if(shown)return;shown=1;cb.hidden=false};setTimeout(showCb,8000);window.addEventListener('scroll',function(){if(window.scrollY>window.innerHeight*.7)showCb()},{passive:true})}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-consent]');if(!b)return;var v=b.dataset.consent;
   try{localStorage.setItem('mm_consent',v)}catch(x){}var g=v==='yes'?'granted':'denied';
   if(window.gtag)gtag('consent','update',{ad_storage:g,analytics_storage:g,ad_user_data:g,ad_personalization:g});cb.hidden=true});
@@ -145,4 +146,17 @@ document.addEventListener('change',function(e){if(e.target.id==='a-nl'){api({act
 if($('a-out'))$('a-out').addEventListener('click',function(){api({action:'logout'}).finally(function(){setAuth(null);location.href='/'})});
 
 track('landing_page_view',{page_path:location.pathname});
+})();
+
+/* campaign continuity: keep the ad's UTM codes on every link to the check, and add a short reference to WhatsApp messages */
+(function(){
+  var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','from'],q=new URLSearchParams(location.search),u={};
+  K.forEach(function(k){if(q.get(k))u[k]=q.get(k)});
+  try{if(Object.keys(u).length)localStorage.setItem('mm_utm',JSON.stringify(u));else u=JSON.parse(localStorage.getItem('mm_utm')||'{}')||{}}catch(e){}
+  var lang=document.documentElement.lang||'gu';
+  document.querySelectorAll('a[href^="/check/"]').forEach(function(a){try{var x=new URL(a.getAttribute('href'),location.origin);if(!x.searchParams.get('lang'))x.searchParams.set('lang',lang);for(var k in u)if(!x.searchParams.get(k))x.searchParams.set(k,u[k]);a.setAttribute('href',x.pathname+x.search+x.hash)}catch(e){}});
+  var ref=[u.utm_source,u.utm_campaign,u.utm_content].filter(Boolean).join('/')||'direct';
+  var R={gu:'સંદર્ભ',hi:'संदर्भ',en:'Ref'}[lang]||'Ref';
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a||a.dataset.ref)return;
+    try{var x=new URL(a.href),t=x.searchParams.get('text')||'';x.searchParams.set('text',(t?t+'\n':'')+R+': '+location.pathname+' • '+ref);a.href=x.toString();a.dataset.ref='1'}catch(e2){}},true);
 })();
